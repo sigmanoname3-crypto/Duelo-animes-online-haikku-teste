@@ -45,7 +45,7 @@ wss.on('connection',ws=>{
   else if(d.t==='ready'&&m&&!m.S&&(!m.t2||m.pick[i].length===2)){m.rdy[i]=true;tell(o,m,i);if(m.rdy[0]&&m.rdy[1])begin(m)}
   else if(d.t==='in'&&m&&m.S&&d.i){const x=d.i;ws.inp.l=!!x.l;ws.inp.r=!!x.r;ws.inp.g=!!x.g;
    for(const k of ['jb','hv','d','pw','sp','sp2','nk','ju','tg','fu','sp3','sp4','awk'])if(x[k])ws.inp[k]=1;
-   if(x.cl&&(m.S.cl||m.S.dc))ws.inp.cl=Math.min(4,(ws.inp.cl||0)+1)}});
+   if(x.cl&&(m.S.cl||m.S.dc||m.S.bc))ws.inp.cl=Math.min(4,(ws.inp.cl||0)+1)}});
  ws.on('close',()=>{unq(ws);leave(ws,true)})});
 setInterval(()=>{for(const m of matches){
  if(!m.S)continue;
