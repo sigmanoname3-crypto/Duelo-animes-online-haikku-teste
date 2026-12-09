@@ -1,6 +1,6 @@
 const http=require('http'),fs=require('fs'),path=require('path'),{WebSocketServer}=require('ws'),Game=require('./game.js');
-const FILES={'/':'index.html','/index.html':'index.html','/game.js':'game.js','/manifest.json':'manifest.json','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/galick-ho.mp3':'galick-ho.mp3','/muda-giorno.mp3':'muda-giorno.mp3','/muda-dio.mp3':'muda-dio.mp3','/ora-ora.mp3':'ora-ora.mp3','/za-warudo.mp3':'za-warudo.mp3','/road-roller.mp3':'road-roller.mp3','/muda-requiem.mp3':'muda-requiem.mp3','/map-mansao.jpg':'map-mansao.jpg','/map-arena.jpg':'map-arena.jpg','/kore-ga-requiem-da.mp3':'kore-ga-requiem-da.mp3','/muda-requiem-final.mp3':'muda-requiem-final.mp3','/killer-queen-barrage.mp3':'killer-queen-barrage.mp3','/killer-queen-first-bomb.mp3':'killer-queen-first-bomb.mp3','/kamehameha_swf.mp3':'kamehameha_swf.mp3','/girino-spin.mp3':'girino-spin.mp3','/sound-of-the-spin.mp3':'sound-of-the-spin.mp3','/gyro-hahaha-nyoho.mp3':'gyro-hahaha-nyoho.mp3','/ippu-beatdown.mp3':'ippu-beatdown.mp3','/sopro-gigantesco.mp3':'sopro-gigantesco.mp3','/agarrao-rasante.mp3':'agarrao-rasante.mp3','/steel-ball-run.mp3':'steel-ball-run.mp3'};
-const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.jpg':'image/jpeg'};
+const FILES={'/':'index.html','/index.html':'index.html','/game.js':'game.js','/manifest.json':'manifest.json','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/galick-ho.mp3':'galick-ho.mp3','/muda-giorno.mp3':'muda-giorno.mp3','/muda-dio.mp3':'muda-dio.mp3','/ora-ora.mp3':'ora-ora.mp3','/intro-dd.mp4':'intro-dd.mp4','/intro-dd.webm':'intro-dd.webm','/intro-dd.mp3':'intro-dd.mp3','/za-warudo.mp3':'za-warudo.mp3','/road-roller.mp3':'road-roller.mp3','/muda-requiem.mp3':'muda-requiem.mp3','/map-mansao.jpg':'map-mansao.jpg','/map-arena.jpg':'map-arena.jpg','/kore-ga-requiem-da.mp3':'kore-ga-requiem-da.mp3','/muda-requiem-final.mp3':'muda-requiem-final.mp3','/killer-queen-barrage.mp3':'killer-queen-barrage.mp3','/killer-queen-first-bomb.mp3':'killer-queen-first-bomb.mp3','/kamehameha_swf.mp3':'kamehameha_swf.mp3','/girino-spin.mp3':'girino-spin.mp3','/sound-of-the-spin.mp3':'sound-of-the-spin.mp3','/gyro-hahaha-nyoho.mp3':'gyro-hahaha-nyoho.mp3','/ippu-beatdown.mp3':'ippu-beatdown.mp3','/sopro-gigantesco.mp3':'sopro-gigantesco.mp3','/agarrao-rasante.mp3':'agarrao-rasante.mp3','/steel-ball-run.mp3':'steel-ball-run.mp3','/jotaro-time-stop.mp3':'jotaro-time-stop.mp3','/star-finger.mp3':'star-finger.mp3'};
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.mp4':'video/mp4','.webm':'video/webm','.jpg':'image/jpeg'};
 const server=http.createServer((req,res)=>{
  const f=FILES[req.url.split('?')[0]];
  if(!f){res.writeHead(404);return res.end('404')}
@@ -23,11 +23,11 @@ function teamOpp(m){m.p.forEach((w,i)=>tell(w,m,i<2?2:0))}
 function teamIn(m,side){const c=m.p[m.S.f[side].own];const x=Object.assign({},c.inp);delete x.tg;delete x.fu;return x}
 function beginTeam(m){const P=m.pick,f=[Game.mkP(182,1,P[0],0),Game.mkP(490,-1,P[2],1)],bn=[Game.mkP(182,1,P[1],0),Game.mkP(490,-1,P[3],1)];
  f[0].own=0;bn[0].own=1;f[1].own=2;bn[1].own=3;
- m.S={f,bn,pr:[],over:0,team:true};
+ m.S={f,bn,pr:[],over:0,team:true};Game.icInit(m.S);
  m.p.forEach((w,i)=>{w.inp={};w.send(JSON.stringify({t:'start',me:i<2?0:1,S:m.S,o:m.o}))})}
 function begin(m){if(m.team)return beginTeam(m);
  m.S=m.t2?{f:[Game.mkP(182,1,m.pick[0][0],0),Game.mkP(490,-1,m.pick[1][0],1)],bn:[Game.mkP(182,1,m.pick[0][1],0),Game.mkP(490,-1,m.pick[1][1],1)],pr:[],over:0}:{f:[Game.mkP(182,1,m.pick[0],0),Game.mkP(490,-1,m.pick[1],1)],pr:[],over:0};
- m.p.forEach((w,i)=>{w.inp={};w.send(JSON.stringify({t:'start',me:i,S:m.S,o:m.o}))})}
+ Game.icInit(m.S);m.p.forEach((w,i)=>{w.inp={};w.send(JSON.stringify({t:'start',me:i,S:m.S,o:m.o}))})}
 function tell(o,m,i){if(o&&o.readyState===1)o.send(JSON.stringify({t:'opp',ch:m.pick[i],ready:m.rdy[i]}))}
 function unq(ws){if(ws.q==='T'){const k=teamQ.indexOf(ws);if(k>=0){teamQ.splice(k,1);tqSend()}}if(ws.q&&waits[ws.q]===ws)waits[ws.q]=null;ws.q=null}
 wss.on('connection',ws=>{
@@ -41,6 +41,7 @@ wss.on('connection',ws=>{
   else if(d.t==='pick'&&m&&!m.S&&m.team){m.pick[i]=Number.isInteger(d.ch)&&d.ch>=0&&d.ch<=11?d.ch:0;m.rdy[i]=false;teamOpp(m)}
   else if(d.t==='pick'&&m&&!m.S){m.pick[i]=m.t2?(Array.isArray(d.ch)?[...new Set(d.ch.filter(c=>Number.isInteger(c)&&c>=0&&c<=11))].slice(0,2):[]):(d.ch===1?1:d.ch===2?2:d.ch===3?3:d.ch===4?4:d.ch===5?5:d.ch===6?6:d.ch===7?7:d.ch===8?8:d.ch===9?9:d.ch===10?10:d.ch===11?11:0);m.rdy[i]=false;tell(o,m,i)}
   else if(d.t==='opts'&&m&&!m.S&&i===0){m.o={map:d.map>=0&&d.map<=3?d.map|0:0,mus:d.mus?1:0};if(o&&o.readyState===1)o.send(JSON.stringify({t:'opts',map:m.o.map,mus:m.o.mus}))}
+  else if(d.t==='unready'&&m&&!m.S){m.rdy[i]=false;if(m.team)teamOpp(m);else tell(o,m,i)}
   else if(d.t==='ready'&&m&&!m.S&&m.team){m.rdy[i]=true;teamOpp(m);if(m.rdy.every(Boolean))begin(m)}
   else if(d.t==='ready'&&m&&!m.S&&(!m.t2||m.pick[i].length===2)){m.rdy[i]=true;tell(o,m,i);if(m.rdy[0]&&m.rdy[1])begin(m)}
   else if(d.t==='in'&&m&&m.S&&d.i){const x=d.i;ws.inp.l=!!x.l;ws.inp.r=!!x.r;ws.inp.g=!!x.g;
