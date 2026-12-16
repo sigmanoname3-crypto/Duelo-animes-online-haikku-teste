@@ -3997,26 +3997,26 @@ function drawMHS(S){
  {const ov=Math.min(CSM(T/.4),CSM((TT-T)/.35)),vg=x.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+.5*ov+')');x.save();x.fillStyle=vg;x.fillRect(0,0,W,H);x.fillStyle='#000';x.fillRect(0,0,W,20*ov);x.fillRect(0,H-20*ov,W,20*ov);x.restore()}
 }
 // ---- som da cutscene (sintetizado, sem arquivos novos) ----
-let MHL=-1,MHON=false,MHA=null;
+let MHLT=-1,MHON=false,MHA=null;
 function mhaStop(){if(MHA){try{MHA.pause()}catch(e){}MHA=null}}
 function mhaPlay(){mhaStop();try{MHA=new Audio('made-in-heaven.mp3');MHA.volume=.95;MHA.play().catch(()=>{})}catch(e){}}
 function mhOsc(type,f0,f1,d,v,dl){const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
 function mhNz(d,v,f0,f1,dl){const t=AC.currentTime+(dl||0),n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
  const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.25);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}
 function mhSnd(){const on=!!S&&!S.over&&!!S.mh;
- if(!on){if(MHON){MHON=false;MHL=-1;MUS.volume=.5;mhaStop()}return}
- if(!MHON){MHON=true;MHL=-1;MUS.volume=.1}
- const T=S.mh.t,P=Game.MI_P;if(T<MHL){MHL=-1;mhaStop()}
+ if(!on){if(MHON){MHON=false;MHLT=-1;MUS.volume=.5;mhaStop()}return}
+ if(!MHON){MHON=true;MHLT=-1;MUS.volume=.1}
+ const T=S.mh.t,P=Game.MI_P;if(T<MHLT){MHLT=-1;mhaStop()}
  if(MHA){MHA.volume=Math.max(0,Math.min(.95,.95*(Game.MI_T-T)/(Game.MI_T-P[7])))}
- if(!AC||AC.state!=='running'){MHL=T;return}
+ if(!AC||AC.state!=='running'){MHLT=T;return}
  const ev=[[P[0]+.05,()=>mhNz(.8,.25,300,1800)],[P[1],()=>{mhOsc('sine',170,38,.5,.9);mhNz(.35,.8,2400,200)}],[P[1]+.25,()=>mhNz(.7,.3,3000,300)],
   [P[2]+.4,()=>{mhOsc('triangle',620,300,.9,.35);mhOsc('square',930,440,.7,.15);mhOsc('sine',180,60,.4,.6)}],[P[3]+.5,()=>mhOsc('sawtooth',90,70,.9,.08)],
   [P[3]+.9,()=>{mhOsc('sine',70,900,1.3,.35);mhOsc('triangle',140,1800,1.3,.15);mhNz(1.3,.15,200,3000)}],
   [P[4],()=>{mhNz(1.3,.35,400,2600);mhOsc('sine',120,500,1.3,.2)}],[P[5],()=>{mhOsc('sine',140,40,.6,.9);mhNz(.4,.6,3000,300)}],
   [P[5]+1.0,mhaPlay],[P[5]+MHC_PT,()=>{mhOsc('sine',170,38,.5,.9);mhNz(.35,.8,2400,200);mhOsc('square',260,90,.35,.25)}],[P[5]+MHC_PT+.25,()=>mhNz(.9,.3,2600,200)],[P[5]+MHC_EV-.05,()=>{[523,659,784,1047,1319].forEach((f,i)=>mhOsc('triangle',f,f*1.005,1.2,.2,i*.09));mhOsc('sine',60,30,1.5,.7)}],[P[7]-.1,()=>mhNz(.9,.3,500,5000)]];
  for(let k=0,t=P[5]+.15,g=.42;t<P[7]-.1;k++){ev.push([t,()=>mhOsc('square',1900,1700,.03,.05)]);t+=g;g=Math.max(.08,g*.88)}
- for(const e of ev)if(e[0]>MHL&&e[0]<=T&&T-e[0]<.4)e[1]();
- MHL=T}
+ for(const e of ev)if(e[0]>MHLT&&e[0]<=T&&T-e[0]<.4)e[1]();
+ MHLT=T}
 // Made in Heaven em combate: usa as mesmas mãos do C-Moon (convertidas pro sprite do MIH)
 const mhcHand=h=>[h[0]+11,h[1]+75];
 function mhRigFrom(r){return{t:r.t||0,bd:{hy:(r.bd&&r.bd.hy)||0},f:{h:mhcHand(r.f.h)},b:{h:mhcHand(r.b.h)}}}
