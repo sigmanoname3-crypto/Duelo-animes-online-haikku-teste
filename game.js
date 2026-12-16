@@ -198,12 +198,16 @@ function strike(f,o,S){
  if(f.s==='rasen'){S.pr.push({x:f.x+f.dir*40,dir:f.dir,ow:f.i,k:2,m:mul});return}
  if(f.s==='throw'){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:1,m:mul});return}
  if(f.s==='power'){if(clOk(f)&&!S.cl&&o.y<AIR&&f.y<AIR&&clTry(f,o,S,mul))return;if(f.ch===BR){let L=f.dir>0?W-f.x:f.x;if((o.x-f.x)*f.dir>0&&o.y<AIR){L=Math.abs(o.x-f.x);hurt(o,20*mul*zp(f,ZA),f,1);(S.ex||(S.ex=[])).push({x:o.x,t:0})}f.lzl=L;return}if(f.ch===GI){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:7});return}if(isDio(f)){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:17});return}if(FZ(f.ch)){S.pr.push({x:f.x+f.dir*34,dir:f.dir,ow:f.i,k:5,fz:f.ch,m:mul*zp(f,ZA)});return}if(f.ch===3){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:4});return}if(f.ch===2){if(o.y<AIR&&(o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<BAZR)hurt(o,BAZ*mul,f,1);return}if(f.ch===1)f.orb=6;else S.pr.push({x:f.x+f.dir*34,dir:f.dir,ow:f.i,m:mul*zp(f,ZA),v:f.v?1:0});return}
- const orb=f.s==='jab'&&f.orb>0,stR=hasStand(f)&&!(f.ns>0),r=orb?76:f.s==='jab'?(stR?105:66):(stR?120:80);
+ const orb=f.s==='jab'&&f.orb>0,r=orb?76:armR(f);
  if(orb)f.orb=0;
- if((o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<r){if(orb)hurt(o,ORB*mul,f,1,1);else{const ok=hs(f,3)&&hitOk(o,f),hp0=o.hp;hurt(o,(f.s==='jab'?4:5)*mul*zp(f,ZP),f);if(ok)dinoHit(f,o,S);if(f.ch===KR&&!(o.bm>0)&&o.hp<hp0&&++f.kh>=KQ_BOOM_N&&o.hp>0){f.kh=0;f.kb=1;o.bm=KQ_FUSE;o.bmo=f.i;o.s='idle';o.t=0;o.done=false;o.orb=0;o.g=false}}if(hs(f,2)&&f.haki<=0&&++f.hk>=4){f.hk=0;f.haki=HAKI_T}}}
+ if((o.x-f.x)*f.dir>-12&&Math.abs(o.x-f.x)<r){if(orb)hurt(o,ORB*mul,f,1,1);else{const ok=hs(f,3)&&hitOk(o,f),hp0=o.hp;hurt(o,(f.s==='jab'?4:5)*mul*zp(f,ZP),f);if(ok)dinoHit(f,o,S);if(f.ch===KR&&!(o.bm>0)&&o.hp<hp0&&++f.kh>=KQ_BOOM_N&&o.hp>0){f.kh=0;f.kb=1;o.bm=KQ_FUSE;o.bmo=f.i;o.s='idle';o.t=0;o.done=false;o.orb=0;o.g=false}}if(hs(f,2)&&f.haki<=0&&++f.hk>=4){f.hk=0;f.haki=HAKI_T}}}
+/* hitbox = até onde o braço DESENHADO chega [jab, soco forte], medido nos quadros do jogo, + meio corpo do alvo */
+const ARM_ST={8:[102,118],9:[109,124],10:[112,128],11:[109,125],12:[108,124]},ARM_CH={1:[81,61],6:[61,41]},BODY=14;
+function armR(f){const p=f.ns>0?0:[8,9,10,11,12].find(p=>hs(f,p)),a=!p?ARM_CH[f.ch]||[57,37]:f.mih?[110,126]:f.cm&&p===12?[116,134]:f.ger&&p===8?[111,128]:ARM_ST[p];return Math.max(55,a[f.s==='jab'?0:1]+BODY)}
 function step(f,o,i,dt,S){
  const q=f.qte;if(q){if(q.e>0)q.e-=dt;
   if(i&&i.qn&&i.qn!==f.qlast){f.qlast=i.qn;if(i.qk===q.s[q.n]+1)q.n++;else{q.n=0;q.e=.35}}
+  if(q.n>=5&&f.hp>0&&!(f.ns>0)){const p=[8,9,10,11,12].find(p=>hs(f,p));if(p)S.stk={t:0,v:f.i,a:1-f.i,p}}
   if(q.n>=5||f.hp<=0)f.qte=null}
  if(f.dsc)f.dsc.t+=dt;
  if(f.ns>0){f.ns=Math.max(f.dsc?.001:0,f.ns-dt);if(hasStand(f)&&i)i=Object.assign({},i,{pw:0,sp:0,sp2:0,sp3:0,sp4:0,sp5:0,d:0,ju:0,g:0,awk:0,nk:0,tg:0,fu:0,cl:0})}
@@ -539,7 +543,7 @@ const ACL_COST=50,ACL_T=8,ACL_SPD=3,ACL_ATK=2,/* Made in Heaven, 3ª habilidade 
 function msPos(f,o,T){const u=Math.min(1,T/MS_ORB),ph=MS_REV*6.2832*Math.pow(u,1.6),R=(f.msr||100)+(MS_ENDR-(f.msr||100))*u*u;return{x:o.x+(f.msd||1)*R*Math.cos(ph),z:Math.sin(ph)}}
 const MK_COST=67,MK_N=5,MK_DMG=10,MK_BLD=1.7,MK_BLD_T=10,MK_RUN=.55,MK_APP=2.2,MK_T0=2.45,MK_GAP=.15,MK_FLY=.14,MK_BEH=58;/* Made in Heaven, 1º ataque (E): acelera até sumir do jogo, reaparece ATRÁS do inimigo e joga 5 facas (10 de dano cada) + sangramento de 1.7/s por 10s */
 /* Made in Heaven, 4ª habilidade (Z): mini ult. 2 dashes -> barragem -> acelera e some por 3s -> volta perfurando o peito -> 5 facas */
-const MU_COST=100,MU_D=.6,MU_B=2.1,MU_A=MU_B+MK_RUN,MU_R=MU_A+3,MU_H=MU_R+.25,MU_K=MU_H+.6,MU_END=MU_K+1.1,MU_HITS=10,MU_DMG=3,MU_PIERCE=30;
+const MU_COST=100,MU_D=.6,MU_B=2.1,MU_A=MU_B+MK_RUN,MU_R=MU_A+3,MU_H=MU_R+.25,MU_K=MU_H+.6,MU_END=MU_K+1.1,MU_HITS=10,MU_DMG=3,MU_PIERCE=30,MU_ANK=12;/* as 5 facas da mini ult miram o tornozelo */
 function mhUlt(f,o,dt,S){
  const T=f.t,cl=v=>Math.max(28,Math.min(W-28,v)),end=()=>{f.s='idle';f.t=0;f.done=false},lock=t=>{if(o.hp>0){o.st=Math.max(o.st||0,t);o.tsm=0;o.s='hit';o.t=0;o.done=false;o.g=false;o.orb=0}};
  f.g=false;f.inv=Math.max(f.inv||0,.05);
@@ -558,7 +562,7 @@ function mhUlt(f,o,dt,S){
   o.hp=Math.max(0,o.hp-MU_PIERCE*mulOf(f));o.mhh=MS_HOLE_T;lock(2);o.pbl=Math.max(o.pbl||0,MS_BLD_T);o.pbd=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:40})}
  else if(T>=MU_K){
   if(!f.uks){f.uks=1;f.dir=o.x>=f.x?1:-1;f.x=cl(o.x-f.dir*150);f.mkd=f.dir}
-  while(f.ukn<MK_N&&T>=MU_K+.25+f.ukn*MK_GAP){const k=++f.ukn;S.pr.push({k:32,ow:f.i,sx:f.x+f.dir*22,sy:G-96+((k-1)%3)*9,tx:o.x,ty:G-(o.y||0)-70,t:0,fl:MK_FLY,dir:f.dir})}
+  while(f.ukn<MK_N&&T>=MU_K+.25+f.ukn*MK_GAP){const k=++f.ukn;S.pr.push({k:32,ow:f.i,ank:1,sx:f.x+f.dir*22,sy:G-96+((k-1)%3)*9,tx:o.x,ty:G-(o.y||0)-MU_ANK,t:0,fl:MK_FLY,dir:f.dir})}
   if(T>=MU_END)end()}
 }
 /* Made in Heaven, 5ª habilidade (X): faca no crânio -> aparece atrás -> barragem no peito -> soco forte no crânio. 15+30+25 = 70; o sangramento não dá dano */
@@ -577,6 +581,18 @@ function mhSkull(f,o,dt,S){
  if(T>=SH_P&&!f.shp){f.shp=1;dmg(25);o.skbl=7;/* sangramento só visual */(S.ex||(S.ex=[])).push({x:o.x,t:0,k:40})}
  if(T>=SH_L&&!f.shl){f.shl=1;o.st=0;o.s='hit';o.t=0;o.kv=f.dir*SB_KV;o.vy=240;if(o.hp>0)o.qte={s:[0,0,0,0,0].map(()=>Math.random()*4|0),n:0,e:0}}
  if(T>=SH_END)end()
+}
+/* Stand devolve a faca: C = cutscene (stand pega e arremessa), F = voo até o MiH, W = janela do M1, B = voo de volta */
+const SKT_C=.9,SKT_F=.8,SKT_W=.3,SKT_B=.3,SKT_DMG=5,SKT_BLD=2.5,SKT_BT=2;
+function sktTick(S,a,b,dt){
+ const hit=f=>{f.hp=Math.max(0,f.hp-SKT_DMG);f.rbl=SKT_BT;(S.ex||(S.ex=[])).push({x:f.x,t:0,k:20})};
+ for(const f of S.f)if(f.rbl>0){const u=Math.min(dt,f.rbl);f.rbl-=u;if(f.hp>0)f.hp=Math.max(0,f.hp-SKT_BLD*u)}
+ const k=S.stk;if(!k)return;const A=S.f[k.a],V=S.f[k.v],i=k.a===0?a:b;k.t+=dt;
+ if(A.hp<=0||V.hp<=0){S.stk=null;return}
+ if(k.back){if(k.t>=SKT_B){hit(V);S.stk=null}return}
+ /* só vale o 1º clique com a faca no ar: clicou cedo demais, perdeu */
+ if(k.t>=SKT_C&&!k.try&&i&&(i.jb||i.hv)){k.try=1;if(k.t>=SKT_C+SKT_F-SKT_W)k.ok=1}
+ if(k.t>=SKT_C+SKT_F){if(k.ok){k.back=1;k.t=0}else{hit(A);S.stk=null}}
 }
 const MI_TH=.2,MI_HEAL=.5,MI_HIT_HP=.1,MI_P=[1.2,2.1,3,4,5.7,7,8.7,10.5],MI_T=11.8;
 /* Made in Heaven, 3ª habilidade (Q): passados os 8s da aceleração nasce um buraco negro que engole o mundo; todos viajam pelo espaço até ele e voltam ao spawnpoint onde nasceram
@@ -693,6 +709,7 @@ function tick(S,a,b,dt){
    for(let r=kn.length-1;r>=0;r--){const k=kn[r];if(k.ow===f.i&&f.y<AIR&&Math.abs(k.x-f.x)<28&&(f.kn||0)<KN_MAX){f.kn=(f.kn||0)+1;kn.splice(r,1)}}
    const nx=kn.filter(k=>k.ow===f.i).sort((a,b)=>Math.abs(a.x-f.x)-Math.abs(b.x-f.x))[0];f.kx=nx?nx.x:null}
   for(const k of kn)k.t+=dt}
+ sktTick(S,a,b,dt);
  for(const f of S.f)if(f.bld){f.bld.t-=dt;if(f.bld.t<=0)f.bld=null;else if(f.hp>0)f.hp=Math.max(0,f.hp-KN_BLD*f.bld.n*dt)}
  for(const f of S.f)if(f.pbd>0)f.pbd-=dt;else if(f.pbl>0){const u=Math.min(dt,f.pbl);f.pbl-=u;if(f.hp>0)f.hp=Math.max(0,f.hp-PS_BLD*u)}
  for(const f of S.f)if(f.psn&&f.psn.length){f.psn=f.psn.map(v=>v-dt).filter(v=>v>0);if(f.hp>0)f.hp=Math.max(0,f.hp-GXS_POIS*dt*f.psn.length)}
@@ -722,7 +739,7 @@ function tick(S,a,b,dt){
     if(t.hp<hp0&&t.hp>0&&!(t.bm>0)){t.bm=KQ_FUSE;t.bmo=q.ow;t.s='idle';t.t=0;t.done=false;t.orb=0;t.g=false}
     S.ex.push({x:q.x,t:0,k:22});return false}
    return q.x>-30&&q.x<W+30}
-  if(q.k===32){q.t+=dt;if(q.t<q.fl*.7&&t.hp>0){q.tx=t.x;q.ty=G-(t.y||0)-70}
+  if(q.k===32){q.t+=dt;if(q.t<q.fl*.7&&t.hp>0){q.tx=t.x;q.ty=G-(t.y||0)-(q.ank?MU_ANK:70)}
    if(q.t>=q.fl){if(!q.nd&&Math.abs(q.tx-t.x)<34&&!air&&t.hp>0&&hitOk2(t)){const f0=S.f[q.ow],hp0=t.hp,blk=t.g&&f0&&(f0.x-t.x)*t.dir>0;hurt(t,MK_DMG,f0,1,1);if(t.hp<hp0&&!blk){const b0=t.bld;t.bld={t:MK_BLD_T,n:Math.max(MK_BLD/KN_BLD,b0?b0.n:0)};if(f0)f0.mkh=1}}return false}
    return true}
   if(q.k===31){q.x+=q.dir*PS_SPD*dt;
@@ -786,6 +803,6 @@ function tick(S,a,b,dt){
  for(const f of S.f)if(f.hp<=0&&hs(f,2)&&!f.nk1){f.nk1=1;f.dy=NWAIT;f.s='hit';f.t=0;f.g=false}
  if(!S.f.some(f=>f.dy>0)){if(S.bn)for(const i of[0,1])if(S.f[i].hp<=0&&S.bn[i].hp>0)swap(S,i);
   if(S.f[0].hp<=0||S.f[1].hp<=0){S.over=1;S.win=S.f[1].hp<=0?0:1}}}
-const api={SH_COST,SH_IN,SH_B,SH_W,SH_P,SH_L,MU_COST,MU_D,MU_B,MU_A,MU_R,MU_H,MU_K,BH_P,BH_T,SPX,SPD,ACL_COST,LB_COST,LB_HIT,MK_COST,MK_N,MK_DMG,MK_RUN,MK_APP,MS_COST,MS_DMG,MS_HIT,MS_ORB,MS_HOLE_T,MS_ARM_T,msPos,RK_COST,HL_T,GK_R,GK_RIP,GK_UP,GK_THROW,GK_GAP,GK_FALL,GK_STUN,CG_COST,CG_FIN,CMP_COST,CMP_STUN,CMP_HIT,CM_TH,CM_AUD,CM_P,CM_T,MI_TH,MI_HEAL,MI_P,MI_T,LV_COST,EM_COST,EM_HIT,EM_OUT,PG_HITS,PG_NS,hasStand,JB_MV,JB_T,JB_ST,JB_FIN,JB_N,JB_GAP,RG_T,IG_COST,IG_DMG,IG_REL,IG_S,IG_E,IG_T,IG_STUN,SB_COST,SB_HIT,SB_FLY,VG_COST,VG_T,VG_KICK,VG_DMG,SF_COST,SF_DMG,SF_R,SF_HIT,SQ_COST,SQ_DMG,SQ_N,SQ_ST,SQ_GAP,IC_T,icInit,JA_TH,JA_EYE,JA_T,JA_STUN,SK_COST,SK_HEAL,SK_DMG,SK_R,SK_P1,SK_P2,SK_P3,SK_P4,SK_T,TP,TS_T,TS_SND,TS_EYE,TS_COST,TS_STUN,AWK_HEAL,AWK_TH,DV_T,DV_AT,DV_END,DIU,JT,PC,PS_COST,PD_COST,PS_N,PS_T0,PS_GAP,PS_PICK,BC_T,BC_MUL,STOP_COST,KN_MAX,KN_T,KN_DMG,KN_BLD,KN_BLD_T,PT_T,GXR_P2,GXR_P3,GXR_CT,GXR_COST,GXH_COST,GXS_COST,DC_RB,DC_T,GX_I,GX_T,KQ_BTD_COST,KC_T,CL_T,CL_MUL,CS_T,GN,KR,GS_T,GS_R,GS_N,GB_T,DB_T,RR_COST,RR_DMG,RR_P1,RR_P2,RR_P3,RR_P4,RR_T,GB_GAP,KQ_GAP,GB_R,DIO_F,DT_N,DT_BITES,BR,BD_T,FIN_T,BD_DMG,BD_GAP,BD_REL,bdTf,IB_T,IB_RATE,DRAG_BACK,DN_T,W,IP,STUN_T,FZ,PARAL_T,TORN_T,G,D,CH,mk,mkP,canF,SP3C,tick,ai,BAZR,RAIO_COST,sp2c,hasSp2,TAILR,FCH,FU_T,FU_COST,fuOf,chOf:cof,FI,PB,NEWF,pk,PS:['Zenkai','','Haki + Nika','Era Jurássica','Zenkai','Steel Ball','Ippu (<50% de vida)','Zenkai Lendário + LSSJ Berserk','Experiência de Ouru','Rainha do Assassinato']};
+const api={SKT_C,SKT_F,SKT_W,SH_COST,SH_IN,SH_B,SH_W,SH_P,SH_L,MU_COST,MU_D,MU_B,MU_A,MU_R,MU_H,MU_K,BH_P,BH_T,SPX,SPD,ACL_COST,LB_COST,LB_HIT,MK_COST,MK_N,MK_DMG,MK_RUN,MK_APP,MS_COST,MS_DMG,MS_HIT,MS_ORB,MS_HOLE_T,MS_ARM_T,msPos,RK_COST,HL_T,GK_R,GK_RIP,GK_UP,GK_THROW,GK_GAP,GK_FALL,GK_STUN,CG_COST,CG_FIN,CMP_COST,CMP_STUN,CMP_HIT,CM_TH,CM_AUD,CM_P,CM_T,MI_TH,MI_HEAL,MI_P,MI_T,LV_COST,EM_COST,EM_HIT,EM_OUT,PG_HITS,PG_NS,hasStand,JB_MV,JB_T,JB_ST,JB_FIN,JB_N,JB_GAP,RG_T,IG_COST,IG_DMG,IG_REL,IG_S,IG_E,IG_T,IG_STUN,SB_COST,SB_HIT,SB_FLY,VG_COST,VG_T,VG_KICK,VG_DMG,SF_COST,SF_DMG,SF_R,SF_HIT,SQ_COST,SQ_DMG,SQ_N,SQ_ST,SQ_GAP,IC_T,icInit,JA_TH,JA_EYE,JA_T,JA_STUN,SK_COST,SK_HEAL,SK_DMG,SK_R,SK_P1,SK_P2,SK_P3,SK_P4,SK_T,TP,TS_T,TS_SND,TS_EYE,TS_COST,TS_STUN,AWK_HEAL,AWK_TH,DV_T,DV_AT,DV_END,DIU,JT,PC,PS_COST,PD_COST,PS_N,PS_T0,PS_GAP,PS_PICK,BC_T,BC_MUL,STOP_COST,KN_MAX,KN_T,KN_DMG,KN_BLD,KN_BLD_T,PT_T,GXR_P2,GXR_P3,GXR_CT,GXR_COST,GXH_COST,GXS_COST,DC_RB,DC_T,GX_I,GX_T,KQ_BTD_COST,KC_T,CL_T,CL_MUL,CS_T,GN,KR,GS_T,GS_R,GS_N,GB_T,DB_T,RR_COST,RR_DMG,RR_P1,RR_P2,RR_P3,RR_P4,RR_T,GB_GAP,KQ_GAP,GB_R,DIO_F,DT_N,DT_BITES,BR,BD_T,FIN_T,BD_DMG,BD_GAP,BD_REL,bdTf,IB_T,IB_RATE,DRAG_BACK,DN_T,W,IP,STUN_T,FZ,PARAL_T,TORN_T,G,D,CH,mk,mkP,canF,SP3C,tick,ai,BAZR,RAIO_COST,sp2c,hasSp2,TAILR,FCH,FU_T,FU_COST,fuOf,chOf:cof,FI,PB,NEWF,pk,PS:['Zenkai','','Haki + Nika','Era Jurássica','Zenkai','Steel Ball','Ippu (<50% de vida)','Zenkai Lendário + LSSJ Berserk','Experiência de Ouru','Rainha do Assassinato']};
 if(typeof module!=='undefined')module.exports=api;else R.Game=api;
 })(this);
