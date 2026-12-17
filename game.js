@@ -1,10 +1,10 @@
 (function(R){
-const G=250,DC_T=3,DC_WIN=.12,DC_DMG=50,DC_KV=1500,DC_RB=2.4,CL_T=3,CL_MUL=2.3,CL_R=44,DN_T=6,DN_N=8,DN_NERF=.1,ZP=1.5,ZA=1.3,ZR=.07,W=672,CR=100,XD=.25,TP=.07,D={mhspin:2.6,mhknife:3.6,cmimp:2.3,cmpunch:1.15,pshoot:2.43,cgguard:2.8,disc:.9,jbeat:8.3,iggy:2.5,skull:3.6,sfinger:1.5,sfseq:3,jab:.3,heavy:.315,power:.7,throw:.55,ssj3:.8,dodge:.35,dcpunch:.5,hit:.3,rasen:.55,nika:1,raio:.9,tail:.6,fuse:.9,fstrike:.5,rball:.5,torn:.8,acerto:.6,bdpunch:.45,grab:.5,drag:4,beatdown:9.3,dempsey:1.5,gazela:.8,ifig:.95,ibpunch:.55,ibeat:13.5,gbar:6.7,cgbar:3,cgrock:1.75,gsoul:.7,kcar:.6,knife:.5,stop:.95,btd:.6,gscor:.9,gheal:.55,gret:1},A={disc:.4,jab:.1,heavy:.105,power:.35,throw:.3,rasen:.3,raio:.6,tail:.3,fstrike:.2,rball:.2,torn:.5,acerto:.3,bdpunch:.2,ibpunch:.3,dcpunch:.2,gsoul:.35,kcar:.3,knife:.25,stop:.66,btd:.3,gscor:.35,gheal:.22},
-BR=13,BR_HITS=10,BRB_M=1.25,BRB_SPD=250,GR_SPD=560,GR_DASH=.35,GR_R=62,DRAG_SPD=220,DRAG_GO=1.6,DRAG_RET=1.6,DRAG_DMG=4,DRAG_TICK=.3,DRAG_SLAM=0,DRAG_BACK=40,DRAG_FRONT=160,SOP_DMG=4,BD_T=9,FIN_T=2.2,BD_DMG=1.5,BD_GAP=.15,BD_REL=-.045,BD_COST=60,BD_R=360,BD_KV=1100,ORB=20,BEAM=20,SHU=20,RASEN=20,DRAIN=.5,BAZ=20,BAZR=240,NWAIT=10,NIKA_HP=.2,RAIO_COST=Math.round(70*.8),RAIO_DMG=20,TAIL_DMG=20,TAILR=135,DIN_HEAL=.4,MN_T=12,MN_DMG=.8,MN_CD=1,MN_SPD=130,SWAPCD=3,BEN_EN=4,JV=520,JG=1500,AIR=45,PETRI_T=2,PETRI_DMG=10,GAZE_SPD=420,RAIO_SPD=340,HAKI_T=10,HAKI_M=1.3,PARAL_T=3,PARAL_SPD=320,PARAL_DMG=0,ACE_DMG=20,BALLS=2,BALL_BUFF=.2,BALL_SPD=520,ACE_SPD=330,TORN_T=10,TG=1400,TORN_DPS=4,GI=11,IP=12,GN=30,KR=31,DIU=32,JT=33,PC=34,KN_T=10,KN_MAX=5,KN_DMG=5,KN_BLD=4,KN_BLD_T=10,KN_SPD=520,KN_COST=45,PS_COST=46,PD_COST=60,PS_DMG=5,PS_N=4,PS_BLD=5,PS_BLD_T=4.16,PS_SPD=900,PS_T0=1.05,PS_GAP=.28,PS_PICK=.65,STOP_COST=35,STOP_DMG=50,STOP_KV=1700,STOP_VY=260,GS_T=4,GS_N=3,GS_DMG=15,GS_KV=1100,GS_VY=420,GS_R=100,GXS_COST=48,GXS_STONE_SPD=520,GXS_STONE_T=.22,GXS_BEAM_SPD=950,GXS_DMG=40,GXS_N=2,GXS_T=6,GXS_SPD=150,GXS_POIS=4,GXS_POIT=5,GXS_REACH=20,GXS_TIP=80,GXH_COST=60,GXR_COST=70,GXR_P2=3.32,GXR_P3=GXR_P2+6.82,GXR_CT=GXR_P3+.9,GXR_DMG=80,GXR_ST=1.2,GXH_HEAL=40,GB_T=6.7,GB_GAP=.1,GB_DMG=30/Math.round(GB_T/GB_GAP),GER_DMG=46/Math.round(GB_T/GB_GAP),DB_T=4,DB_DMG=30/Math.round(DB_T/GB_GAP),RR_COST=100,RR_DMG=120,RR_P1=1.2,RR_P2=3,RR_P3=4,RR_P4=8,RR_T=9,GB_EN=.1,KQ_DMG=.15,KQ_BTD_SPD=1100,KQ_BTD_COST=50,KQ_CAR_DMG=10,KQ_CAR_SPD=200,KQ_CAR_STUN=1,KQ_BOOM_N=4,KQ_BOOM=30,KQ_FUSE=1.8,KQ_T=6.9,KQ_N=200,KQ_GAP=KQ_T/KQ_N,GB_REGEN=8,GB_R=90,IB_T=12.94,IB_DMG=90/38,IB_RATE=3,IB_R=90,IB_COST=70,LB_COST=44,LB_DMG=48,LB_STUN=2,LB_HIT=.42,STUN_T=3,CMP_COST=60,CMP_DMG=50,CMP_STUN=4,CMP_HIT=.46,CMP_REACH=100,CMP_P0=.2,RK_COST=50,GK_DMG=20,GK_STUN=2.8,GK_R=52,GK_RIP=.12,GK_RISE=.45,GK_UP=.8,GK_THROW=1.2,GK_GAP=.2,GK_FALL=1.95,GK_SPD=700,GK_BACK=30,GK_HW=46,GK_BH=112,HL_T=8,CG_COST=40,CG_WSPD=360,CG_WMAX=1.5,CG_DMG=40,CG_T=3,CG_GAP=.1,CG_N=25,CG_FIN=2.7,CG_ST=3,CG_KV=1500,CH=[{n:'Goko',skill:'Kamehamehu',cost:50,sp:60,spName:'SSJ',pass:'Zenkai: +50% socos · +30% habilidades · -7% dano recebido'},{n:'Narutu',skill:'Esfera Azul',cost:40,sp:80,spName:'Shuriken',sp2:70,sp2Name:'Rasen Shuriken'},{n:'Luffo',skill:'Bazuuka',cost:40,pass:'Haki do Armamento · Nika · Raio do Céu'},{n:'Diogo',skill:'Petrificar',cost:25,sp:100,spName:'Dinossauro',sp2:50,sp2Name:'Digos Sauros',pass:'Era Jurássica: 8 socos transformam o alvo em dinossauro (6s, -10% de dano)'},{n:'Vegetal',skill:'Galcku Roo',cost:50,sp:60,pass:'Zenkai: +50% socos · +30% habilidades · -7% dano recebido'},{n:'Girino',skill:'Paralisação',cost:30,sp:80,spName:'Tornadua',sp2:40,sp2Name:'Acerto',sp3:60,sp3Name:'Beatdown'},{n:'Ippu',skill:'Dempsey Pro',cost:50,sp2:30,sp2Name:'Soco da Gazela',sp3:IB_COST,sp3Name:'Beatdown',sp4:LB_COST,sp4Name:'Liver Blow'},{n:'Brócolis',skill:'Sopro Gigantesco',cost:50,sp2:40,sp2Name:'Agarrão Rasante',pass:'Zenkai Lendário: socos e habilidades ganham dano igual à % de vida perdida · -10% dano recebido · LSSJ Berserk: ao receber 10 golpes, o cabelo muda'},{n:'Giurnu',skill:'Barragem',cost:30,sp:48,spName:'Escorpiões Dourados (só no Requiem)',sp2:15,sp2Name:'Alma Fora do Corpo',sp3:60,sp3Name:'Cura',sp4:70,sp4Name:'Retorno a Zero (só no Requiem)',pass:'Experiência de Ouru: o stand fica em suas costas e é ele quem ataca'},{n:'Yoshikagu Kiro',skill:'Barragem',cost:30,sp:KQ_BTD_COST,spName:'Bolha de Gato',sp2:30,sp2Name:'Carrinho',pass:'Rainha do Assassinato: o stand fica em suas costas e é ele quem ataca · no 4º soco seguido, o alvo explode · Bites the Dust (só na forma Bite the Dustu): depois de usar a passiva, ao chegar a 40% de vida ou menos volta 1 minuto no tempo com 70% de vida (1 vez)'}];
-const PG_HITS=10,PG_NS=7,DISC_R=100,hasStand=f=>[8,9,10,11,12].some(p=>hs(f,p)),FU_T=40,FU_COST=0,FU_HP=2,FU_BASE=1.25,SP3C=25,RB_NORMAL=20,RB_EVIL=30,FZ=c=>c>3&&c<11||c>=14&&c<30,FI=c=>c<11?c-4:c>=14&&c<30?c-7:-1,EVL=new Set(),pk=f=>f.v?4:f.ch===PC?12:f.ch===JT?11:f.ch===DIU?10:f.ch===GN?8:f.ch===KR?9:f.ch===GI?5:f.ch===IP?6:f.ch===BR?7:f.ch,hs=(f,p)=>f.pc?f.pc.includes(p):pk(f)===p,zk=f=>hs(f,0)||hs(f,4),zp=(f,b)=>{const l=hs(f,7)?1+Math.max(0,1-f.hp/f.mhp):1;return zk(f)?Math.max(b,l):l},gb=f=>f.ch===GI||!!(f.pc&&f.pc.includes(5)),zr=o=>hs(o,7)?1-ZR-.03:zk(o)?1-ZR:1,hitOk=(o,f)=>!(o.hp<=0||o.s==='dodge'&&o.t<.25||o.s==='nika'||o.s==='fuse'||o.inv>0)&&!(o.g&&(f.x-o.x)*o.dir>0),frz=f=>f.igz>0||(f.ns>0&&!hasStand(f))||f.bm>0||f.pt>0||f.pz>0||f.tw>0||f.st>0||f.sl>0||f.bd>0||f.gr>0||f.fin>0,crossing=f=>f.s==='dodge'&&f.t<XD&&!!f.cv,evil=o=>o.ch===3||o.ch===6||o.ch===8||o.ch===9||EVL.has(o.ch),
+const DB2_COST=40,DB2_DASH=.3,DB2_N=15,DB2_GAP=.1,DB2_DMG=2,DB2_FIN=5,DB2_GRAB=1.75,DB2_THROW=2.3,RV_N=3,RV_T0=.06,AM_EVERY=10,AM_MAX=3,AM_R=30,RP_COST=60,RP_HP=67,RP_SPD=200,RP_DMG=3,RP_HIT=1,RP_CDW=12,RP_CUT=[.62,1.17],RP_TF=[.9,1.45],RV_DMG=10,RV_BLD=1,RV_BLP=5,RV_HOLE=5,DS_COST=30,DS_HIT=.22,DS_BLD=5,DS_DMG=5,DS_R=95,DS_T=5,G=250,DC_T=3,DC_WIN=.12,DC_DMG=50,DC_KV=1500,DC_RB=2.4,CL_T=3,CL_MUL=2.3,CL_R=44,DN_T=6,DN_N=8,DN_NERF=.1,ZP=1.5,ZA=1.3,ZR=.07,W=672,CR=100,XD=.25,TP=.07,D={drev:.3,dgdraw:.4,dgholst:.45,dbarr:2.7,dsauro:.55,dfarm:1.8,mhspin:2.6,mhknife:3.6,cmimp:2.3,cmpunch:1.15,pshoot:2.43,cgguard:2.8,disc:.9,jbeat:8.3,iggy:2.5,skull:3.6,sfinger:1.5,sfseq:3,jab:.3,heavy:.315,power:.7,throw:.55,ssj3:.8,dodge:.35,dcpunch:.5,hit:.3,rasen:.55,nika:1,raio:.9,tail:.6,fuse:.9,fstrike:.5,rball:.5,torn:.8,acerto:.6,bdpunch:.45,grab:.5,drag:4,beatdown:9.3,dempsey:1.5,gazela:.8,ifig:.95,ibpunch:.55,ibeat:13.5,gbar:6.7,cgbar:3,cgrock:1.75,gsoul:.7,kcar:.6,knife:.5,stop:.95,btd:.6,gscor:.9,gheal:.55,gret:1},A={disc:.4,jab:.1,heavy:.105,power:.35,throw:.3,rasen:.3,raio:.6,tail:.3,fstrike:.2,rball:.2,torn:.5,acerto:.3,bdpunch:.2,ibpunch:.3,dcpunch:.2,gsoul:.35,kcar:.3,knife:.25,stop:.66,btd:.3,gscor:.35,gheal:.22},
+BR=13,BR_HITS=10,BRB_M=1.25,BRB_SPD=250,GR_SPD=560,GR_DASH=.35,GR_R=62,DRAG_SPD=220,DRAG_GO=1.6,DRAG_RET=1.6,DRAG_DMG=4,DRAG_TICK=.3,DRAG_SLAM=0,DRAG_BACK=40,DRAG_FRONT=160,SOP_DMG=4,BD_T=9,FIN_T=2.2,BD_DMG=1.5,BD_GAP=.15,BD_REL=-.045,BD_COST=60,BD_R=360,BD_KV=1100,ORB=20,BEAM=20,SHU=20,RASEN=20,DRAIN=.5,BAZ=20,BAZR=240,NWAIT=10,NIKA_HP=.2,RAIO_COST=Math.round(70*.8),RAIO_DMG=20,TAIL_DMG=20,TAILR=135,DIN_HEAL=.4,MN_T=12,MN_DMG=.8,MN_CD=1,MN_SPD=130,SWAPCD=3,BEN_EN=4,JV=520,JG=1500,AIR=45,PETRI_T=2,PETRI_DMG=10,GAZE_SPD=420,RAIO_SPD=340,HAKI_T=10,HAKI_M=1.3,PARAL_T=3,PARAL_SPD=320,PARAL_DMG=0,ACE_DMG=20,BALLS=2,BALL_BUFF=.2,BALL_SPD=520,ACE_SPD=330,TORN_T=10,TG=1400,TORN_DPS=4,GI=11,IP=12,GN=30,KR=31,DIU=32,JT=33,PC=34,KN_T=10,KN_MAX=5,KN_DMG=5,KN_BLD=4,KN_BLD_T=10,KN_SPD=520,KN_COST=45,PS_COST=46,PD_COST=60,PS_DMG=5,PS_N=4,PS_BLD=5,PS_BLD_T=4.16,PS_SPD=900,PS_T0=1.05,PS_GAP=.28,PS_PICK=.65,STOP_COST=35,STOP_DMG=50,STOP_KV=1700,STOP_VY=260,GS_T=4,GS_N=3,GS_DMG=15,GS_KV=1100,GS_VY=420,GS_R=100,GXS_COST=48,GXS_STONE_SPD=520,GXS_STONE_T=.22,GXS_BEAM_SPD=950,GXS_DMG=40,GXS_N=2,GXS_T=6,GXS_SPD=150,GXS_POIS=4,GXS_POIT=5,GXS_REACH=20,GXS_TIP=80,GXH_COST=60,GXR_COST=70,GXR_P2=3.32,GXR_P3=GXR_P2+6.82,GXR_CT=GXR_P3+.9,GXR_DMG=80,GXR_ST=1.2,GXH_HEAL=40,GB_T=6.7,GB_GAP=.1,GB_DMG=30/Math.round(GB_T/GB_GAP),GER_DMG=46/Math.round(GB_T/GB_GAP),DB_T=4,DB_DMG=30/Math.round(DB_T/GB_GAP),RR_COST=100,RR_DMG=120,RR_P1=1.2,RR_P2=3,RR_P3=4,RR_P4=8,RR_T=9,GB_EN=.1,KQ_DMG=.15,KQ_BTD_SPD=1100,KQ_BTD_COST=50,KQ_CAR_DMG=10,KQ_CAR_SPD=200,KQ_CAR_STUN=1,KQ_BOOM_N=4,KQ_BOOM=30,KQ_FUSE=1.8,KQ_T=6.9,KQ_N=200,KQ_GAP=KQ_T/KQ_N,GB_REGEN=8,GB_R=90,IB_T=12.94,IB_DMG=90/38,IB_RATE=3,IB_R=90,IB_COST=70,LB_COST=44,LB_DMG=48,LB_STUN=2,LB_HIT=.42,STUN_T=3,CMP_COST=60,CMP_DMG=50,CMP_STUN=4,CMP_HIT=.46,CMP_REACH=100,CMP_P0=.2,RK_COST=50,GK_DMG=20,GK_STUN=2.8,GK_R=52,GK_RIP=.12,GK_RISE=.45,GK_UP=.8,GK_THROW=1.2,GK_GAP=.2,GK_FALL=1.95,GK_SPD=700,GK_BACK=30,GK_HW=46,GK_BH=112,HL_T=8,CG_COST=40,CG_WSPD=360,CG_WMAX=1.5,CG_DMG=40,CG_T=3,CG_GAP=.1,CG_N=25,CG_FIN=2.7,CG_ST=3,CG_KV=1500,CH=[{n:'Goko',skill:'Kamehamehu',cost:50,sp:60,spName:'SSJ',pass:'Zenkai: +50% socos · +30% habilidades · -7% dano recebido'},{n:'Narutu',skill:'Esfera Azul',cost:40,sp:80,spName:'Shuriken',sp2:70,sp2Name:'Rasen Shuriken'},{n:'Luffo',skill:'Bazuuka',cost:40,pass:'Haki do Armamento · Nika · Raio do Céu'},{n:'Diego',skill:'Garra Sauro',cost:30,sp:0,spName:'Revólver (R, sem custo de energia): saca a pistola do coldre de perna; cada toque no soco (J) dá 1 tiro (3 no total, 10 de dano + furo e 1s de sangramento de 5 de dano que acumula entre os tiros; 45 de dano com as 3 balas); sem balas, ele guarda a arma',sp2:40,sp2Name:'Barragem de Garras (Q, 40 de energia): dash, 15 garradas em sequência (2 de dano cada) e joga o oponente longe (5 de dano)',sp3:RP_COST,sp3Name:'Fazendeiros (Z, 60 de energia): aparecem 2 fazendeiros civis perto do Diego; ele arranha os dois e eles viram velociraptors aliados com 67 de vida, que perseguem e mordem o oponente (3 de dano por mordida) até o inimigo matá-los; só dá para chamar outros depois que os dois morrerem',pass:'Garra Sauro (E, 30 de energia): um arranhão de dinossauro no torso, 5 de dano no golpe e sangramento de 5 de dano por segundo por 5s; enche metade da barra DINO do Diego (2 arranhões); cheia, ele vira velociraptor por 5s e não ataca, não defende e não esquiva · Fúria Dino (passiva): cada golpe que acerta enche a barra MONSTRO (igual à do Disco do Pucci); em 100% ele vira o Monstro por 10s: +40% de dano e -15% de dano recebido, só anda, pula, soca, esquiva e defende'},{n:'Vegetal',skill:'Galcku Roo',cost:50,sp:60,pass:'Zenkai: +50% socos · +30% habilidades · -7% dano recebido'},{n:'Girino',skill:'Paralisação',cost:30,sp:80,spName:'Tornadua',sp2:40,sp2Name:'Acerto',sp3:60,sp3Name:'Beatdown'},{n:'Ippu',skill:'Dempsey Pro',cost:50,sp2:30,sp2Name:'Soco da Gazela',sp3:IB_COST,sp3Name:'Beatdown',sp4:LB_COST,sp4Name:'Liver Blow'},{n:'Brócolis',skill:'Sopro Gigantesco',cost:50,sp2:40,sp2Name:'Agarrão Rasante',pass:'Zenkai Lendário: socos e habilidades ganham dano igual à % de vida perdida · -10% dano recebido · LSSJ Berserk: ao receber 10 golpes, o cabelo muda'},{n:'Giurnu',skill:'Barragem',cost:30,sp:48,spName:'Escorpiões Dourados (só no Requiem)',sp2:15,sp2Name:'Alma Fora do Corpo',sp3:60,sp3Name:'Cura',sp4:70,sp4Name:'Retorno a Zero (só no Requiem)',pass:'Experiência de Ouru: o stand fica em suas costas e é ele quem ataca'},{n:'Yoshikagu Kiro',skill:'Barragem',cost:30,sp:KQ_BTD_COST,spName:'Bolha de Gato',sp2:30,sp2Name:'Carrinho',pass:'Rainha do Assassinato: o stand fica em suas costas e é ele quem ataca · no 4º soco seguido, o alvo explode · Bites the Dust (só na forma Bite the Dustu): depois de usar a passiva, ao chegar a 40% de vida ou menos volta 1 minuto no tempo com 70% de vida (1 vez)'}];
+const PG_HITS=10,PG_NS=7,DISC_R=100,hasStand=f=>[8,9,10,11,12].some(p=>hs(f,p)),FU_T=40,FU_COST=0,FU_HP=2,FU_BASE=1.25,SP3C=25,RB_NORMAL=20,RB_EVIL=30,FZ=c=>c>3&&c<11||c>=14&&c<30,FI=c=>c<11?c-4:c>=14&&c<30?c-7:-1,EVL=new Set(),pk=f=>f.v?4:f.ch===35?13:f.ch===PC?12:f.ch===JT?11:f.ch===DIU?10:f.ch===GN?8:f.ch===KR?9:f.ch===GI?5:f.ch===IP?6:f.ch===BR?7:f.ch,hs=(f,p)=>f.pc?f.pc.includes(p):pk(f)===p,zk=f=>hs(f,0)||hs(f,4),zp=(f,b)=>{const l=hs(f,7)?1+Math.max(0,1-f.hp/f.mhp):1;return zk(f)?Math.max(b,l):l},gb=f=>f.ch===GI||!!(f.pc&&f.pc.includes(5)),zr=o=>hs(o,7)?1-ZR-.03:zk(o)?1-ZR:1,hitOk=(o,f)=>!(o.hp<=0||o.s==='dodge'&&o.t<.25||o.s==='nika'||o.s==='fuse'||o.inv>0)&&!(o.g&&(f.x-o.x)*o.dir>0),frz=f=>f.igz>0||(f.ns>0&&!hasStand(f))||f.bm>0||f.pt>0||f.pz>0||f.tw>0||f.st>0||f.sl>0||f.bd>0||f.gr>0||f.fin>0,crossing=f=>f.s==='dodge'&&f.t<XD&&!!f.cv,evil=o=>o.ch===3||o.ch===6||o.ch===8||o.ch===9||EVL.has(o.ch),
 FCH=[{n:'Narugoko',skill:'Kameha-Rasengan',cost:40,sp:50,spName:'Modo Sábio Supremo',sp2:30,sp2Name:'Rajada Fundida'},
 {n:'Gokuffo',skill:'Gomu Gomu Kamehameha',cost:40,sp:50,spName:'Nika Saiyajin',sp2:30,sp2Name:'Rajada Fundida'},
-{n:'Diogoko',skill:'Kameha-Dino',cost:40,sp:50,spName:'Dino Super Saiyajin',sp2:30,sp2Name:'Rajada Fundida'},
+{n:'Diegoko',skill:'Kameha-Dino',cost:40,sp:50,spName:'Dino Super Saiyajin',sp2:30,sp2Name:'Rajada Fundida'},
 {n:'Naruffo',skill:'Gomu Rasengan Gigante',cost:40,sp:50,spName:'Gear 5 Ninja',sp2:30,sp2Name:'Rajada Fundida'},
 {n:'Narugo',skill:'Shuriken Jurássico',cost:40,sp:50,spName:'Rei Jurássico',sp2:30,sp2Name:'Rajada Fundida'},
 {n:'Luffogo',skill:'Trovão Pré-Histórico',cost:40,sp:50,spName:'Gear 5 Dino',sp2:30,sp2Name:'Rajada Fundida'},
@@ -13,8 +13,8 @@ FV=[{buff:8,inv:0,heal:.1},{buff:5,inv:3,heal:0},{buff:6,inv:0,heal:.3},{buff:6,
 FP=[{dmg:55,spd:270,w:34},{dmg:60,spd:420,w:30},{dmg:38,spd:300,w:32,pet:1.6},{dmg:68,spd:190,w:44},{dmg:42,spd:330,w:30,dr:45},{dmg:48,spd:480,w:28,pet:1.2},{dmg:75,spd:300,w:44}],
 FIDX={'0,1':4,'0,2':5,'0,3':6,'1,2':7,'1,3':8,'2,3':9},
 canF=(a,b)=>!FZ(a.ch)&&!FZ(b.ch)&&pk(a)!==pk(b)&&fuOf(pk(a),pk(b))!==undefined,
-cof=f=>f.ch===PC?CH[12]:f.ch===JT?CH[11]:f.ch===DIU?CH[10]:f.ch===KR?CH[9]:f.ch===GN?CH[8]:FZ(f.ch)?(f.vg?(VGC||(VGC=Object.assign({},FCH[6],{n:'Vegitu'}))):FCH[FI(f.ch)]):f.ch===GI?CH[5]:f.ch===IP?CH[6]:f.ch===BR?CH[7]:f.v?CH[4]:CH[f.ch],fuOf=(a,b)=>FIDX[Math.min(a,b)+','+Math.max(a,b)],
-sp2c=f=>f.ch===PC?(f.cm?CG_COST:CH[12].sp2):f.ch===JT?CH[11].sp2:f.ch===DIU?((f.kn||0)>0?KN_COST:STOP_COST):f.ch===KR?CH[9].sp2:f.ch===GN?CH[8].sp2:FZ(f.ch)?FCH[FI(f.ch)].sp2:f.ch===2?RAIO_COST:f.ch===GI?CH[5].sp2:f.ch===IP?CH[6].sp2:f.ch===BR?CH[7].sp2:CH[f.ch].sp2,hasSp2=f=>f.ch===JT||f.ch===PC||f.ch===DIU||f.ch===GN&&!f.ger||f.ch===KR||f.ch===BR||f.ch===1||f.ch===3||f.ch===GI||f.ch===IP||FZ(f.ch)||f.ch===2&&f.g5>0;
+cof=f=>f.ch===35?CH[13]:f.ch===PC?CH[12]:f.ch===JT?CH[11]:f.ch===DIU?CH[10]:f.ch===KR?CH[9]:f.ch===GN?CH[8]:FZ(f.ch)?(f.vg?(VGC||(VGC=Object.assign({},FCH[6],{n:'Vegitu'}))):FCH[FI(f.ch)]):f.ch===GI?CH[5]:f.ch===IP?CH[6]:f.ch===BR?CH[7]:f.v?CH[4]:CH[f.ch],fuOf=(a,b)=>FIDX[Math.min(a,b)+','+Math.max(a,b)],
+sp2c=f=>f.ch===35?0:f.ch===PC?(f.cm?CG_COST:CH[12].sp2):f.ch===JT?CH[11].sp2:f.ch===DIU?((f.kn||0)>0?KN_COST:STOP_COST):f.ch===KR?CH[9].sp2:f.ch===GN?CH[8].sp2:FZ(f.ch)?FCH[FI(f.ch)].sp2:f.ch===2?RAIO_COST:f.ch===GI?CH[5].sp2:f.ch===IP?CH[6].sp2:f.ch===BR?CH[7].sp2:CH[f.ch].sp2,hasSp2=f=>f.ch===3||f.ch===JT||f.ch===PC||f.ch===DIU||f.ch===GN&&!f.ger||f.ch===KR||f.ch===BR||f.ch===1||f.ch===GI||f.ch===IP||FZ(f.ch)||f.ch===2&&f.g5>0;
 const PB=[
 {sk:'Kamehamehu',skin:'#f2c7a3',hair:'#17131a',top:'#ff7a1a',pants:'#1f4fc8',shoe:'#14206b',aura:'#ffb000',dmg:60,spd:420,w:30,bv:[7,0,.1]},
 {sk:'Esfera Azul',skin:'#f8cfae',hair:'#ffd21f',top:'#ff7a1a',pants:'#23306e',shoe:'#1b3f8a',aura:'#4fc3ff',dmg:55,spd:300,w:34,dr:25,bv:[5,2,0]},
@@ -24,7 +24,7 @@ const PB=[
 {sk:'Paralisação',skin:'#f2c7a3',hair:'#2a2430',top:'#3fc04a',pants:'#6b4030',shoe:'#3a2314',aura:'#9dff6a',dmg:50,spd:360,w:30,par:1.5,bv:[5,2,.15]},
 {sk:'Dempsey Pro',skin:'#f2c7a3',hair:'#17131a',top:'#1a2aa8',pants:'#1a2aa8',shoe:'#eceef2',aura:'#b44dff',dmg:66,spd:380,w:28,bv:[6,1,.2]},
 {sk:'Sopro Gigantesco',skin:'#ffe27a',hair:'#8dff3a',top:'#3fc04a',pants:'#6b4030',shoe:'#3a2314',aura:'#8dff3a',dmg:70,spd:300,w:36,bv:[7,0,.1]}],
-NM={'0,5':'Gorino','0,6':'Gokuppu','0,7':'Gocolis','1,4':'Narutal','1,5':'Narurino','1,6':'Narippu','1,7':'Narucolis','2,4':'Luffotal','2,5':'Luffino','2,6':'Luffippu','2,7':'Luffocolis','3,4':'Diogotal','3,5':'Diorino','3,6':'Diogippu','3,7':'Diocolis','4,5':'Vegerino','4,6':'Vegippu','4,7':'Vegecolis','5,6':'Girippu','5,7':'Girocolis','6,7':'Ippolis'},NEWF=[];
+NM={'0,5':'Gorino','0,6':'Gokuppu','0,7':'Gocolis','1,4':'Narutal','1,5':'Narurino','1,6':'Narippu','1,7':'Narucolis','2,4':'Luffotal','2,5':'Luffino','2,6':'Luffippu','2,7':'Luffocolis','3,4':'Diegotal','3,5':'Dierino','3,6':'Diegippu','3,7':'Diecolis','4,5':'Vegerino','4,6':'Vegippu','4,7':'Vegecolis','5,6':'Girippu','5,7':'Girocolis','6,7':'Ippolis'},NEWF=[];
 FIDX['0,4']=10;
 for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const k=i+','+j;if(FIDX[k]!==undefined)continue;const id=14+NEWF.length,A=PB[i],B=PB[j];FIDX[k]=id;NEWF.push([i,j,id]);if(i===3||j===3)EVL.add(id);
  FCH.push({n:NM[k],skill:A.sk+'-'+B.sk,cost:40,sp:50,spName:'Poder Fundido',sp2:30,sp2Name:'Rajada Fundida'});
@@ -35,26 +35,36 @@ CH[10]={n:'Diu',skill:'Muda Muda',cost:30,sp:50,spName:'Sucção (R)',sp2:KN_COS
 const JB_T=8.3,JB_ST=2.5,JB_MV=1.4,JB_GAP=.09,JB_N=40,JB_TICK=.9,JB_FIN=6.55,JB_FD=30,RG_T=20,RG_TAKE=.6,RG_DEAL=.3,RG_MUL=1.4,IG_COST=57,IG_DMG=40,IG_REL=1.14,IG_S=1.3,IG_E=2.35,IG_T=2.5,IG_STUN=5,SF_COST=38,SF_DMG=31,SF_R=182,SF_NEAR=95,SF_KV=380,SB_COST=60,SB_DMG=55,SB_KV=1000,SB_HIT=.35,SB_FLY=1.95,VG_COST=50,VG_T=2,VG_STOP=3,VG_KICK=1.55,VG_DMG=30,SF_HIT=.5,SQ_COST=50,SQ_DMG=12.48,SQ_N=5,SQ_ST=.4,SQ_GAP=.4;
 CH[11]={n:'Jotaru Kujo',skill:'Ora Barrage',cost:30,sp:99999,spName:'Star Finger (R, 38 de energia, 31 de dano): Star Platinum aponta com o braço normal e o DEDO estica até a cabeça do oponente (efeito vermelho), empurrando se ele estiver perto; com 50 de energia vira Sequência de Star Finger (5 golpes de 12,48 cada, vento rápido); o oponente fica imóvel e Jotaro invulnerável durante o golpe',sp2:IG_COST,sp2Name:'Iggy (57 de energia, 40 de dano): um cachorro confuso aparece, Star Platinum o joga na cara do oponente, ele peida e o oponente fica travado e depois stunado por 5s; não ganha energia durante o golpe e ele não pode ser cancelado',pass:'Stand: Star Platinum fica em suas costas e é ele quem ataca · Ora Barrage (30 de energia): Star Platinum vem pra frente e soca sem parar (ORA ORA ORA), igual ao Muda Muda do Diu · AWK: com 20% de vida ou menos aparece o botão AWK (ao lado de Esquiva): Jotaro e Star Platinum apontam pra frente, o tempo para (tela cinza), o Rage Meter enche na hora e o inimigo fica stunado por 5s'};
 const WB_COST=30;
-CH[12]={n:'Pucci',skill:'Tiros',cost:PS_COST,sp:99999,spName:'',sp2:WB_COST,sp2Name:'Barrage (Q, 30 de energia): White Snake soca sem parar, igual à do Jotaro (30 de dano no total)',pass:'Stand: White Snake fica em suas costas e é ele quem ataca (soco, esquiva e guarda) · Tiros (E, 46 de energia, com a barra DISCO vazia): uma arma aparece no chão, o White Snake pega e atira 4 vezes (5 de dano cada) e os tiros causam sangramento de 5 de dano por segundo; acertando os 4, são 45 de dano no total · Barra DISCO: cada soco (M1/M2) que acerta enche a barra; cheia, Extrair Disco (E, 60 de energia) tira o stand do oponente por 7s (quem tem stand só usa M1/M2; quem não tem fica parado dormindo) · EVOLUÇÃO (30% de vida): toca o áudio das 14 falas, o White Snake arranca um osso do braço do Pucci e dá ao bebê verde, que se funde a ele e faz surgir o C-Moon no lugar do White Snake, e Pucci recupera 35% de vida. C-Moon: depois de evoluir o Pucci perde os golpes do White Snake, mas o C-Moon soca com os próprios braços articulados (M1 jab rápido, M2 golpe forte) · 1º ataque Inversão (E, 60 de energia, 50 de dano): C-Moon soca o peito do oponente e vira o peito dele do avesso, deixando-o stunado por 4s; acerta mesmo se o oponente esquivar e, se ele estiver longe, o C-Moon não estica o braço: o oponente é puxado para o lugar do golpe · 2º ataque Barragem de Gravidade (Q, 40 de energia, 40 de dano): C-Moon soca sem parar por 3s e o soco final joga o oponente longe e o deixa stunado por 3s · 3º ataque Pedras Gravitacionais (R, 50 de energia, 20 de dano por pedra, 60 no total): C-Moon levanta o braço e arranca 3 pedras gigantes do chão; a 3ª é lançada pro alto e some. Ele então joga as outras 2 no oponente (uma nele e outra 30 pixels atrás) e a 3ª despenca em cima da cabeça dele, deixando-o stunado por 2,8s (zzz). O chão fica destruído por 8s · 4º poder Leveza (X, 5 de energia): por 6s o Pucci pula 200% mais alto, anda 70% mais rápido e o dash vai 40% mais longe · Empalar (C, 55 de energia, 60 de dano no total): C-Moon atravessa o torso do oponente com um soco forte, segura ele no braço e causa sangramento por 5s (35 do soco + 25 do sangramento); dá pra esquivar · EVOLUÇÃO 2 (20% de vida, com o C-Moon): cutscene em que o oponente (ou o stand dele, se tiver stand) acerta um soco forte na cabeça do Pucci, que fica com 10% de vida, e o arremessa; ele fica preso em metais retorcidos, o C-Moon inverte a gravidade e o leva até um ônibus espacial logo acima, onde o C-Moon evolui para MADE IN HEAVEN e o Pucci recupera 50% de vida · MADE IN HEAVEN: por enquanto só tem o soco (M1) e o soco forte (M2), além de andar, pular, esquivar e guardar'};
+CH[12]={n:'Pucci',skill:'Tiros',cost:PS_COST,sp:99999,spName:'',sp2:WB_COST,sp2Name:'Barrage (Q, 30 de energia): White Snake soca sem parar, igual à do Jotaro (30 de dano no total)',pass:'Stand: White Snake fica em suas costas e é ele quem ataca (soco, esquiva e guarda) · Tiros (E, 46 de energia, com a barra DISCO vazia): uma arma aparece no chão, o White Snake pega e atira 4 vezes (5 de dano cada) e os tiros causam sangramento de 5 de dano por segundo; acertando os 4, são 45 de dano no total · Barra DISCO: cada soco normal que acerta enche a barra; cheia, Extrair Disco (E, 60 de energia) tira o stand do oponente por 7s (quem tem stand só usa o soco normal; quem não tem fica parado dormindo) · EVOLUÇÃO (30% de vida): toca o áudio das 14 falas, o White Snake arranca um osso do braço do Pucci e dá ao bebê verde, que se funde a ele e faz surgir o C-Moon no lugar do White Snake, e Pucci recupera 35% de vida. C-Moon: depois de evoluir o Pucci perde os golpes do White Snake, mas o C-Moon soca com os próprios braços articulados (só soco normal) · 1º ataque Inversão (E, 60 de energia, 50 de dano): C-Moon soca o peito do oponente e vira o peito dele do avesso, deixando-o stunado por 4s; acerta mesmo se o oponente esquivar e, se ele estiver longe, o C-Moon não estica o braço: o oponente é puxado para o lugar do golpe · 2º ataque Barragem de Gravidade (Q, 40 de energia, 40 de dano): C-Moon soca sem parar por 3s e o soco final joga o oponente longe e o deixa stunado por 3s · 3º ataque Pedras Gravitacionais (R, 50 de energia, 20 de dano por pedra, 60 no total): C-Moon levanta o braço e arranca 3 pedras gigantes do chão; a 3ª é lançada pro alto e some. Ele então joga as outras 2 no oponente (uma nele e outra 30 pixels atrás) e a 3ª despenca em cima da cabeça dele, deixando-o stunado por 2,8s (zzz). O chão fica destruído por 8s · 4º poder Leveza (X, 5 de energia): por 6s o Pucci pula 200% mais alto, anda 70% mais rápido e o dash vai 40% mais longe · Empalar (C, 55 de energia, 60 de dano no total): C-Moon atravessa o torso do oponente com um soco forte, segura ele no braço e causa sangramento por 5s (35 do soco + 25 do sangramento); dá pra esquivar · EVOLUÇÃO 2 (20% de vida, com o C-Moon): cutscene em que o oponente (ou o stand dele, se tiver stand) acerta um soco forte na cabeça do Pucci, que fica com 10% de vida, e o arremessa; ele fica preso em metais retorcidos, o C-Moon inverte a gravidade e o leva até um ônibus espacial logo acima, onde o C-Moon evolui para MADE IN HEAVEN e o Pucci recupera 50% de vida · MADE IN HEAVEN: por enquanto só tem o soco normal, além de andar, pular, esquivar e guardar'};
 CH[12].pass+=' · MADE IN HEAVEN, Aceleração do Tempo (Q, 50 de energia): por 8s, movimento 3x mais rápido e ataques 2x mais rápidos; no fim o universo reseta e o Pucci recupera 100% da vida';
+CH[13]={n:'Funny Valentine',skill:'',cost:99999,sp:99999,spName:'',pass:'Ainda sem habilidades: por enquanto só anda'};
 const DIO_F=FIDX['3,5'],DT_N=2,DT_DMG=1.5,DT_DPS=2,DT_BITES=10,DT_COST=80,isDio=f=>f.ch===DIO_F;
 FCH[FI(DIO_F)]={n:'Diorino',skill:'Steel Ball Petrificada',cost:40,sp:DT_COST,spName:'Tornadua dos Dinossauros',sp2:30,sp2Name:'Rajada Fundida'};
+/* Diego não tem fusões: tira da tabela toda dupla que tenha o pick 3 (as outras fusões e seus ids continuam iguais) */
+for(const k of Object.keys(FIDX))if(k.split(',').includes('3'))delete FIDX[k];
 const mk=(x,dir,ch,i)=>({x,dir,ch,i,hp:350,mhp:350,tr:0,hk:0,haki:0,dy:0,nk1:0,g5:0,en:0,s:'idle',t:0,done:false,g:false,ph:0,mv:0,orb:0,y:0,vy:0,ov:0,inv:0,dn:0,dc:0,hc:0,br:0,hf:0,kh:0});
-const mkP=(x,dir,p,i)=>p===4?Object.assign(mk(x,dir,0,i),{v:1}):p===5?Object.assign(mk(x,dir,GI,i),{balls:BALLS,lost:[]}):p===6?mk(x,dir,IP,i):p===7?mk(x,dir,BR,i):p===8?mk(x,dir,GN,i):p===9?mk(x,dir,KR,i):p===10?mk(x,dir,DIU,i):p===11?mk(x,dir,JT,i):p===12?mk(x,dir,PC,i):mk(x,dir,p,i);
+const mkP=(x,dir,p,i)=>p===4?Object.assign(mk(x,dir,0,i),{v:1}):p===5?Object.assign(mk(x,dir,GI,i),{balls:BALLS,lost:[]}):p===6?mk(x,dir,IP,i):p===7?mk(x,dir,BR,i):p===8?mk(x,dir,GN,i):p===9?mk(x,dir,KR,i):p===10?mk(x,dir,DIU,i):p===11?mk(x,dir,JT,i):p===12?mk(x,dir,PC,i):p===13?mk(x,dir,35,i):mk(x,dir,p,i);
 const bdTf=(f,o)=>Math.max(.09,Math.min(.45,Math.max(30,Math.abs(o.x-f.x)-10)/850));
 // Pucci não leva dano enquanto ataca (White Snake ou C-Moon)
 function pcAtk(f){return f.ch===PC&&/^(pshoot|disc|gbar|cmimp|cmpunch|cgrock|cgbar|cgguard|mhknife|mhspin|mhult|mhsk)$/.test(f.s)}
 function hitOk2(o){return !(o.s==='dodge'&&o.t<.25||o.s==='nika'||o.s==='fuse'||o.inv>0)}
-function gretHit(o,src){o.gdone=1;o.inv=Math.max(o.inv||0,.5);o.gtr=1;o.gto=src.i;o.gzs=src.s&&D[src.s]&&src.s!=='idle'&&src.s!=='hit'&&src.s!=='dodge'?src.s:'jab';o.t=Math.max(o.t,D.gret-.5);src.pt=src.pz=src.tw=0;src.s='idle';src.t=0;src.done=false;src.g=false;src.orb=0}
+function gretHit(o,src){o.gdone=1;o.inv=Math.max(o.inv||0,.5);o.gtr=1;o.gto=src.i;o.gzs=src.s&&D[src.s]&&src.s!=='idle'&&src.s!=='hit'&&src.s!=='dodge'?src.s:'heavy';o.t=Math.max(o.t,D.gret-.5);src.pt=src.pz=src.tw=0;src.s='idle';src.t=0;src.done=false;src.g=false;src.orb=0}
 function zrEnd(S){const z=S.zr,g=S.f[z.i],o=S.f[z.o];S.zr=null;if(!g||!o)return;o.hp=Math.max(0,o.hp-GXR_DMG);o.st=GXR_ST;o.s='idle';o.t=0;o.done=false;o.g=false;o.orb=0;o.x=Math.max(28,Math.min(W-28,o.x+g.dir*70));g.s='idle';g.t=0;g.done=false;g.gdone=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:21})}
 function skEnd(S){const k=S.sk,g=S.f[k.i],o=S.f[1-k.i];S.sk=null;if(!g||!o)return;const cx=v=>Math.max(28,Math.min(W-28,v)),hold=cx(k.gx+k.dir*84);g.s='idle';g.t=0;g.done=false;g.g=false;g.x=cx(hold-k.dir*42);o.s='idle';o.t=0;o.done=false;o.g=false;o.orb=0;o.y=0;o.vy=0;o.x=cx(hold+k.dir*70);o.st=.7;o.tsm=0}
 function rrEnd(S){const r=S.rr,g=S.f[r.i],o=S.f[1-r.i];S.rr=null;if(!g||!o)return;o.hp=Math.max(0,o.hp-RR_DMG);o.st=1.2;o.tsm=0;o.s='idle';o.t=0;o.done=false;o.g=false;o.orb=0;g.s='idle';g.t=0;g.done=false;g.g=false;g.x=r.gx;o.x=Math.max(28,Math.min(W-28,r.ox+g.dir*70));(S.ex||(S.ex=[])).push({x:o.x,t:0,k:5})}
-function hurt(o,d,src,rng,ng){
+/* Diego: passiva Fúria Dino. Cada golpe que acerta enche a barra (MG_K por ponto de dano); em 100% ele vira o Monstro por MG_T s */
+const MG_T=10,MG_K=.5,MG_MUL=1.4,MG_RED=.15;
+function hurt(o,d,src,rng,ng){const h0=o.hp;hurt0(o,d,src,rng,ng);if(src&&src!==o&&src.ch===3&&!(src.mon>0)&&!(src.dn>0)&&src.hp>0&&o.hp<h0)src.mg=Math.min(100,(src.mg||0)+(h0-o.hp)*MG_K)}
+function mgTick(S,f,dt){
+ if(f.ch!==3)return;
+ if(f.mon>0){f.mon=Math.max(0,f.mon-dt);if(f.hp<=0)f.mon=0;if(f.mon<=0){f.mg=0;(S.ex||(S.ex=[])).push({x:f.x,t:0,k:50})}return}
+ if((f.mg||0)>=100&&f.hp>0&&!(f.dn>0)&&!(f.y>0)&&(f.s==='idle'||f.s==='hit')){f.mon=MG_T;f.mg=0;f.arm=0;f.s='idle';f.t=0;f.done=false;f.g=false;f.orb=0;(S.ex||(S.ex=[])).push({x:f.x,t:0,k:50})}}
+function hurt0(o,d,src,rng,ng){
  if(src&&src!==o&&src.ch===PC&&!src.cm&&o.hp>0&&(src.s==='jab'||src.s==='heavy')&&!(o.g&&(src.x-o.x)*o.dir>0)&&!(o.ns>0))src.pg=Math.min(100,(src.pg||0)+100/PG_HITS);
  if(src&&src!==o&&src.ch===JT&&!(src.rgo>0)&&o.hp>0&&!(o.g&&(src.x-o.x)*o.dir>0))src.rg=Math.min(100,(src.rg||0)+(src.s==='gbar'?100/3/Math.round(DB_T/GB_GAP):src.s==='jab'||src.s==='heavy'?100/30:0));
  if(o.ch===GN&&o.s==='gret'&&!o.gdone&&src&&src.ch!==undefined&&src!==o&&!(src.rz>0)&&o.hp>0){gretHit(o,src);return}
  if(hs(o,6)&&o.hp<=o.mhp*.5)d*=.9;
- d*=zr(o);if(src.dn>0)d*=1-DN_NERF;
+ d*=zr(o);if(o.mon>0)d*=1-MG_RED;if(src.dn>0)d*=1-DN_NERF;
  if(o.s==='dodge'&&o.t<.25||o.s==='nika'||o.s==='fuse'||o.inv>0)return;
  if(src.ch===GN){src.ghit=1;src.inv=0}
  if(frz(o)){o.hp=Math.max(0,o.hp-d);if(!(src.tr>0)&&!ng)src.en=Math.min(100,src.en+d*.6);return}
@@ -62,7 +72,7 @@ function hurt(o,d,src,rng,ng){
  else if(!(o.ch===GI&&(o.s==='power'||o.s==='torn'||o.s==='acerto'||o.s==='bdpunch'||o.s==='beatdown'))&&!(o.ch===IP&&o.s==='ibeat')&&!((o.ch===GN||o.ch===KR||o.ch===DIU)&&o.s==='gbar')&&!(o.ch===JT&&(o.s==='iggy'||o.s==='jbeat'||o.s==='sfinger'||o.s==='sfseq'))&&o.s!=='drag'&&o.s!=='bclost'){o.s='hit';o.t=0;o.done=false;o.orb=0;o.x+=src.dir*(d>10?16:7)}
  o.hp=Math.max(0,o.hp-d);if(!(src.tr>0)&&!ng)src.en=Math.min(100,src.en+d*.6);
  if(hs(o,7)&&!o.br&&!(o.g&&(src.x-o.x)*o.dir>0)&&++o.hc>=BR_HITS){o.br=1;o.hf=.8}}
-function dinoHit(f,o,S){if(o.dn>0)return;f.dc=(f.dc||0)+1;if(f.dc>=DN_N){f.dc=0;o.dn=DN_T;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:12})}}
+function dinoHit(f,o,S){}
 function petrify(t,src){
  if(t.s==='dodge'&&t.t<.25||t.s==='nika'||t.s==='fuse'||t.inv>0||frz(t))return;
  if(t.g&&(src.x-t.x)*t.dir>0)return;
@@ -139,7 +149,7 @@ function tornado(t,d){
  if(t.s==='dodge'&&t.t<.25||t.s==='nika'||t.s==='fuse'||t.inv>0||t.tw>0)return false;
  t.tw=TORN_T;t.twd=d?1:0;t.twk=d?1:0;t.twb=d?TORN_T/DT_BITES/2:0;t.twn=0;t.pz=0;t.pt=0;t.s='idle';t.t=0;t.g=false;t.orb=0;t.done=false;return true}
 function swap(S,i){const a=S.f[i],b=S.bn[i];b.x=a.x;b.dir=a.dir;b.i=i;b.y=0;b.vy=0;b.s='idle';b.t=0;b.done=false;b.g=false;b.pt=0;b.pz=0;b.tw=0;a.pz=0;a.tw=0;a.i=i;a.s='idle';a.t=0;a.g=false;S.f[i]=b;S.bn[i]=a;(S.ex||(S.ex=[])).push({x:b.x,t:0,k:6})}
-function mulOf(f){return(f.rgo>0?RG_MUL:1)*(gb(f)?1+BALL_BUFF*(f.balls||0):1)*(f.tr>0?1.5:1)*(f.haki>0?HAKI_M:1)*(hs(f,6)&&f.hp<=f.mhp*.5?1.5:1)*(FZ(f.ch)?FU_BASE*(f.ov>0?1.4:1):1)}
+function mulOf(f){return(f.rgo>0?RG_MUL:1)*(gb(f)?1+BALL_BUFF*(f.balls||0):1)*(f.mon>0?MG_MUL:1)*(f.tr>0?1.5:1)*(f.haki>0?HAKI_M:1)*(hs(f,6)&&f.hp<=f.mhp*.5?1.5:1)*(FZ(f.ch)?FU_BASE*(f.ov>0?1.4:1):1)}
 function sting(t,d,src){const s=t.s,tt=t.t,dn=t.done,x=t.x,ob=t.orb;hurt(t,d,src,0,1);if(t.s==='hit'&&s!=='hit'){t.s=s;t.t=tt;t.done=dn;t.x=x;t.orb=ob}}
 function gscSpawn(S,ow,ex){const a=S.gsc||(S.gsc=[]);for(let k=0;k<GXS_N;k++)a.push({x:Math.max(28,Math.min(W-28,ex+(k-(GXS_N-1)/2)*16)),ow,t:GXS_T,cd:0,dir:1,mv:0,bt:0,u:0,k,sd:0})}
 // Pedras Gravitacionais (C-Moon, R): 3 pedras gigantes sobem do chão; a 3ª é mandada pra cima e some;
@@ -174,6 +184,10 @@ function gkUp(S,dt){
   return c.r.some(q=>q.ph!=='dead')})}
 function strike(f,o,S){
  const mul=mulOf(f);
+ {const R={jab:[f.orb>0?76:armR(f),f.orb>0?ORB:f.ch===3&&f.cmb===4?8:5],heavy:[f.orb>0?76:armR(f),f.orb>0?ORB:6],tail:[TAILR,TAIL_DMG],fstrike:[120,20],stop:[75,STOP_DMG],gsoul:[GS_R,GS_DMG]}[f.s];
+  if(R)rpArea(S,f.i,f.x,R[0],R[1]*mul);
+  if(f.s==='power'&&f.ch===2)rpArea(S,f.i,f.x,BAZR,BAZ*mul,f.dir);
+  if(f.s==='power'&&f.ch===BR)rpArea(S,f.i,f.x,W,20*mul,f.dir)}
  if(f.s==='disc'){if((o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<DISC_R&&o.y<AIR&&o.hp>0&&hitOk(o,f)&&!(o.g&&(f.x-o.x)*o.dir>0)&&!(o.ns>0)){o.ns=PG_NS;o.s='idle';o.t=0;o.done=false;o.orb=0;o.g=false;const dk={x:o.x,t:0,k:42,d:f.dir,oy:o.y||0,ger:!!(o.ger||(o.gxp&&o.gxp.ger)),pi:(o.pc&&o.pc.length?o.pc.slice(0,2):[pk(o)])};if(hasStand(o)){dk.stay=1;dk.rx=Math.min(W-14,o.x-f.dir*7+34);o.dsc=dk}else(S.ex||(S.ex=[])).push(dk)}return}
  if(f.s==='dcpunch'){dcHit(f,o,S,mul);return}
  if(f.s==='stop'){if((o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<75&&o.y<AIR){const blk=o.g&&(f.x-o.x)*o.dir>0,hp0=o.hp;hurt(o,STOP_DMG*mul,f,0,0);if(o.hp<hp0&&!blk&&o.hp>0){o.s='hit';o.t=0;o.done=false;o.orb=0;o.g=false;o.kv=f.dir*STOP_KV;o.vy=STOP_VY;o.y=.01}(S.ex||(S.ex=[])).push({x:o.x,t:0})}return}
@@ -186,7 +200,7 @@ function strike(f,o,S){
   if(n>=GS_N){f.scn=0;hurt(o,GS_DMG*mul*zp(f,ZA),f,0,0);o.sl=GS_T;o.pt=o.pz=o.tw=0;o.s='idle';o.t=0;o.g=false;o.orb=0;o.done=false;ex.push({x:o.x,t:0,k:17})}
   else{f.scn=n+1;hurt(o,GS_DMG*mul*zp(f,ZA),f,0,0);if(!blk){o.s='hit';o.t=0;o.done=false;o.orb=0;o.kv=f.dir*GS_KV;o.vy=GS_VY;o.y=.01;ex.push({x:o.x,t:0,k:5});ex.push({x:o.x,t:0,k:9,c:11})}}}return}
  if(o.y>=AIR&&['tail','jab','heavy'].includes(f.s))return;
- if(o.tw>0&&(f.s==='heavy'||f.s==='jab'&&!(f.orb>0)))return;
+ if(o.tw>0&&((f.s==='heavy'||f.s==='jab')&&!(f.orb>0)))return;
  if(f.s==='bdpunch'){if((o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<BD_R&&o.y<AIR&&!(o.bd>0)&&hitOk(o,f)){o.bd=BD_T;o.bdm=BD_T;o.pt=o.pz=o.tw=0;o.s='idle';o.t=0;o.g=false;o.orb=0;o.done=false;f.s='beatdown';f.t=0;f.done=false;f.bdn=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:5})}return}
  if(f.s==='ibpunch'){if((o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<IB_R&&o.y<AIR&&!(o.bd>0)&&hitOk(o,f)){o.bd=IB_T;o.bdm=IB_T;o.pt=o.pz=o.tw=0;o.s='idle';o.t=0;o.g=false;o.orb=0;o.done=false;f.x=Math.max(28,Math.min(W-28,o.x-f.dir*46));f.s='ibeat';f.t=0;f.done=false;f.ibn=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:5});S.ex.push({x:f.x,t:0,k:15})}return}
  if(f.s==='rball'){S.pr.push({x:f.x+f.dir*34,dir:f.dir,ow:f.i,k:6});return}
@@ -198,11 +212,11 @@ function strike(f,o,S){
  if(f.s==='rasen'){S.pr.push({x:f.x+f.dir*40,dir:f.dir,ow:f.i,k:2,m:mul});return}
  if(f.s==='throw'){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:1,m:mul});return}
  if(f.s==='power'){if(clOk(f)&&!S.cl&&o.y<AIR&&f.y<AIR&&clTry(f,o,S,mul))return;if(f.ch===BR){let L=f.dir>0?W-f.x:f.x;if((o.x-f.x)*f.dir>0&&o.y<AIR){L=Math.abs(o.x-f.x);hurt(o,20*mul*zp(f,ZA),f,1);(S.ex||(S.ex=[])).push({x:o.x,t:0})}f.lzl=L;return}if(f.ch===GI){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:7});return}if(isDio(f)){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:17});return}if(FZ(f.ch)){S.pr.push({x:f.x+f.dir*34,dir:f.dir,ow:f.i,k:5,fz:f.ch,m:mul*zp(f,ZA)});return}if(f.ch===3){S.pr.push({x:f.x+f.dir*30,dir:f.dir,ow:f.i,k:4});return}if(f.ch===2){if(o.y<AIR&&(o.x-f.x)*f.dir>0&&Math.abs(o.x-f.x)<BAZR)hurt(o,BAZ*mul,f,1);return}if(f.ch===1)f.orb=6;else S.pr.push({x:f.x+f.dir*34,dir:f.dir,ow:f.i,m:mul*zp(f,ZA),v:f.v?1:0});return}
- const orb=f.s==='jab'&&f.orb>0,r=orb?76:armR(f);
+ const orb=(f.s==='jab'||f.s==='heavy')&&f.orb>0,cmb=f.ch===3&&f.s==='jab'?f.cmb:0,r=orb?76:cmb===4?92:armR(f);
  if(orb)f.orb=0;
- if((o.x-f.x)*f.dir>-12&&Math.abs(o.x-f.x)<r){if(orb)hurt(o,ORB*mul,f,1,1);else{const ok=hs(f,3)&&hitOk(o,f),hp0=o.hp;hurt(o,(f.s==='jab'?4:5)*mul*zp(f,ZP),f);if(ok)dinoHit(f,o,S);if(f.ch===KR&&!(o.bm>0)&&o.hp<hp0&&++f.kh>=KQ_BOOM_N&&o.hp>0){f.kh=0;f.kb=1;o.bm=KQ_FUSE;o.bmo=f.i;o.s='idle';o.t=0;o.done=false;o.orb=0;o.g=false}}if(hs(f,2)&&f.haki<=0&&++f.hk>=4){f.hk=0;f.haki=HAKI_T}}}
+ if((o.x-f.x)*f.dir>-12&&Math.abs(o.x-f.x)<r){if(orb)hurt(o,ORB*mul,f,1,1);else{const ok=hs(f,3)&&hitOk(o,f),hp0=o.hp;hurt(o,(cmb===4?8:cmb===3?6:5)*mul*zp(f,ZP),f);if(f.ch===3&&(f.s==='jab'||f.s==='heavy')&&cmb!==4&&o.hp<hp0){o.cs=f.s==='heavy'?.55:.42;o.csd=f.s==='heavy'?2:f.lh?1:0;o.csf=f.dir}if(cmb===3&&o.hp<hp0&&!(o.g&&(f.x-o.x)*o.dir>0)){o.pbl=Math.max(o.pbl||0,1.5);o.pbd=0;f.x2=1}if(cmb===4&&o.hp<hp0&&!(o.g&&(f.x-o.x)*o.dir>0)){o.s='hit';o.t=0;o.done=false;o.g=false;o.kv=f.dir*950;o.vy=340;o.y=Math.max(o.y,.01)}if(ok)dinoHit(f,o,S);if(f.ch===KR&&!(o.bm>0)&&o.hp<hp0&&++f.kh>=KQ_BOOM_N&&o.hp>0){f.kh=0;f.kb=1;o.bm=KQ_FUSE;o.bmo=f.i;o.s='idle';o.t=0;o.done=false;o.orb=0;o.g=false}}if(hs(f,2)&&f.haki<=0&&++f.hk>=4){f.hk=0;f.haki=HAKI_T}}}
 /* hitbox = até onde o braço DESENHADO chega [jab, soco forte], medido nos quadros do jogo, + meio corpo do alvo */
-const ARM_ST={8:[102,118],9:[109,124],10:[112,128],11:[109,125],12:[108,124]},ARM_CH={1:[81,61],6:[61,41]},BODY=14;
+const ARM_ST={8:[102,118],9:[109,124],10:[112,128],11:[109,125],12:[108,124]},ARM_CH={1:[81,61],3:[57,57],6:[61,41]},BODY=14;
 function armR(f){const p=f.ns>0?0:[8,9,10,11,12].find(p=>hs(f,p)),a=!p?ARM_CH[f.ch]||[57,37]:f.mih?[110,126]:f.cm&&p===12?[116,134]:f.ger&&p===8?[111,128]:ARM_ST[p];return Math.max(55,a[f.s==='jab'?0:1]+BODY)}
 function step(f,o,i,dt,S){
  const q=f.qte;if(q){if(q.e>0)q.e-=dt;
@@ -211,14 +225,18 @@ function step(f,o,i,dt,S){
   if(q.n>=5||f.hp<=0)f.qte=null}
  if(f.dsc)f.dsc.t+=dt;
  if(f.ns>0){f.ns=Math.max(f.dsc?.001:0,f.ns-dt);if(hasStand(f)&&i)i=Object.assign({},i,{pw:0,sp:0,sp2:0,sp3:0,sp4:0,sp5:0,d:0,ju:0,g:0,awk:0,nk:0,tg:0,fu:0,cl:0})}
- if(f.inver>0){f.inver=Math.max(0,f.inver-dt);if(i){i=Object.assign({},i);const j=i.jb;i.jb=i.hv;i.hv=j;if(i.pw||i.sp||i.sp2||i.sp3||i.sp4){i.pw=i.sp=i.sp2=i.sp3=i.sp4=0;i[['pw','sp','sp2'][Math.random()*3|0]]=1}}}
+ if(f.inver>0){f.inver=Math.max(0,f.inver-dt);if(i){i=Object.assign({},i);if(i.pw||i.sp||i.sp2||i.sp3||i.sp4){i.pw=i.sp=i.sp2=i.sp3=i.sp4=0;i[['pw','sp','sp2'][Math.random()*3|0]]=1}}}
  if((f.qte||o.qte)&&i)i=Object.assign({},i,{jb:0,hv:0,pw:0,sp:0,sp2:0,sp3:0,sp4:0,sp5:0,nk:0,fu:0,awk:0});/* faca presa: ninguém ataca até tirar */
+ if(f.ch===35&&i)i=Object.assign({},i,{hv:0,pw:0,sp:0,sp2:0,sp3:0,sp4:0,sp5:0,nk:0,fu:0,awk:0});/* Funny Valentine: só anda */
+ if(f.mon>0&&!(f.dn>0)&&i)i={l:i.l,r:i.r,g:i.g,ju:i.ju,jb:i.jb,hv:i.hv,d:i.d,qn:i.qn,qk:i.qk};/* Monstro: anda, pula, soca, esquiva e defende (sem habilidades) */
+ if(f.dn>0&&i)i={l:i.l,r:i.r,ju:i.ju,qn:i.qn,qk:i.qk};/* virou dinossauro: só anda e pula */
+ if(f.ch===3&&i)i=Object.assign({},i,{sp4:0,sp5:0});/* Diego: garra, barragem, revólver e fazendeiros (habilidades 1, 2, 3 e 4) */
  if(f.mih&&f.ch===PC&&i)i=Object.assign({},i,{mu:i.sp3,mk5:i.sp4,ms:i.sp,acl:i.sp2,sp:0,sp2:0,sp3:0,sp4:0,sp5:0,nk:0,fu:0,awk:0});/* Made in Heaven: soco (M1), soco forte (M2) e FACAS (E) */
  if(f.cm&&f.ch===PC&&i){if(i.sp3)f.gdv=f.gdv?0:1;if(i.sp4&&!(f.lv>0)&&f.en>=LV_COST&&f.hp>0&&f.s==='idle'&&!frz(f)){f.en-=LV_COST;f.lv=LV_T}i=Object.assign({},i,{sp3:0,sp4:0,nk:0,fu:0})}
  if(f.cgs&&!(f.st>0))f.cgs=0;if(f.zz>0&&!(f.st>0))f.zz=0;
- const aclK=f.acl>0&&/^(jab|heavy|mhknife|mhspin|dodge)$/.test(f.s)?ACL_ATK:1;if(f.acl>0){f.acl=Math.max(0,f.acl-dt);if(f.acl<=0)f.aclEnd=1}f.t+=dt*aclK;f.ph+=dt;f.mv=0;if(f.cmi>0)f.cmi=Math.max(0,f.cmi-dt);if(f.mhh>0)f.mhh=Math.max(0,f.mhh-dt);if(f.skbl>0)f.skbl-=dt;if(f.lv>0)f.lv=Math.max(0,f.lv-dt);if(f.imp>0)f.imp=Math.max(0,f.imp-dt);if(f.y>0||f.vy>0){f.vy-=JG/(lvOn(f)?LV_JUMP:1)*dt;f.y+=f.vy*dt;if(f.y<=0){f.y=0;f.vy=0}}
+ const aclK=f.acl>0&&/^(jab|heavy|mhknife|mhspin|dodge)$/.test(f.s)?ACL_ATK:1;if(f.acl>0){f.acl=Math.max(0,f.acl-dt);if(f.acl<=0)f.aclEnd=1}f.t+=dt*aclK*(f.ch===3&&f.s==='jab'?(f.cmb===4?.55:f.cmb===3?.6:1):1);f.ph+=dt;f.mv=0;if(f.cmi>0)f.cmi=Math.max(0,f.cmi-dt);if(f.mhh>0)f.mhh=Math.max(0,f.mhh-dt);if(f.skbl>0)f.skbl-=dt;if(f.lv>0)f.lv=Math.max(0,f.lv-dt);if(f.imp>0)f.imp=Math.max(0,f.imp-dt);if(f.y>0||f.vy>0){f.vy-=JG/(lvOn(f)?LV_JUMP:1)*dt;f.y+=f.vy*dt;if(f.y<=0){f.y=0;f.vy=0}}
  if(f.kv){f.x=Math.max(28,Math.min(W-28,f.x+f.kv*dt));f.kv*=Math.max(0,1-3.5*dt);if(Math.abs(f.kv)<15)f.kv=0}
- if(f.hf>0)f.hf=Math.max(0,f.hf-dt);if(f.haki>0)f.haki=Math.max(0,f.haki-dt);if(f.inv>0)f.inv=Math.max(0,f.inv-dt);if(pcAtk(f))f.inv=Math.max(f.inv||0,.04);if(f.ch===IP&&(f.s==='dempsey'||f.s==='gazela'||f.s==='ibpunch'||f.s==='ibeat'||f.s==='ifig'))f.inv=Math.max(f.inv||0,.04);if(f.ch===GN){if(f.s==='jab'||f.s==='heavy'||f.s==='gbar'||f.s==='gsoul'){if(f.s!==f.gps||f.t<(f.glt||0))f.ghit=0;f.gps=f.s;f.glt=f.t;if(!f.ghit)f.inv=Math.max(f.inv||0,.04)}else{f.gps=null;f.ghit=0}}if(f.ov>0)f.ov=Math.max(0,f.ov-dt);if(f.swt>0){f.swt=Math.max(0,f.swt-dt);f.sdal=f.swt>0?Math.max(.001,1-f.swt/.3):null}if(f.tsm&&!(f.st>0))f.tsm=0;if(f.dn>0){f.dn=Math.max(0,f.dn-dt);if(f.dn<=0)(S.ex||(S.ex=[])).push({x:f.x,t:0,k:12})}
+ if(f.rpc>0)f.rpc=Math.max(0,f.rpc-dt);if(f.cs>0)f.cs=Math.max(0,f.cs-dt);if(f.hf>0)f.hf=Math.max(0,f.hf-dt);if(f.haki>0)f.haki=Math.max(0,f.haki-dt);if(f.inv>0)f.inv=Math.max(0,f.inv-dt);if(pcAtk(f))f.inv=Math.max(f.inv||0,.04);if(f.ch===IP&&(f.s==='dempsey'||f.s==='gazela'||f.s==='ibpunch'||f.s==='ibeat'||f.s==='ifig'))f.inv=Math.max(f.inv||0,.04);if(f.ch===GN){if(f.s==='jab'||f.s==='heavy'||f.s==='gbar'||f.s==='gsoul'){if(f.s!==f.gps||f.t<(f.glt||0))f.ghit=0;f.gps=f.s;f.glt=f.t;if(!f.ghit)f.inv=Math.max(f.inv||0,.04)}else{f.gps=null;f.ghit=0}}if(f.ov>0)f.ov=Math.max(0,f.ov-dt);if(f.swt>0){f.swt=Math.max(0,f.swt-dt);f.sdal=f.swt>0?Math.max(.001,1-f.swt/.3):null}if(f.tsm&&!(f.st>0))f.tsm=0;if(f.dn>0){f.dn=Math.max(0,f.dn-dt);if(f.dn<=0)(S.ex||(S.ex=[])).push({x:f.x,t:0,k:12})}mgTick(S,f,dt);
  if(f.tr>0){f.en=Math.max(0,f.en-DRAIN*dt);if(f.en<=0)f.tr=0}else if(!((f.ch===GN||f.ch===KR||f.ch===DIU||f.ch===JT||f.ch===PC)&&f.s==='gbar')&&f.s!=='cgbar'&&!(f.ch===JT&&f.s==='iggy'&&f.t<IG_E)&&!(f.ch===JT&&f.s==='jbeat')&&!(f.ch===JT&&(f.s==='sfinger'||f.s==='sfseq'||f.s==='skull')))f.en=Math.min(100,f.en+(FZ(f.ch)?9:f.ch===GN?GB_REGEN:6)*dt);if(f.orb>0)f.orb-=dt;
  if(f.bm>0){f.bm=Math.max(0,f.bm-dt);if(f.bm<=0){const kq=S.f[f.bmo];f.hp=Math.max(0,f.hp-KQ_BOOM);f.s='hit';f.t=0;f.done=false;f.kv=(kq?kq.dir:-f.dir)*450;f.vy=320;f.y=.01;(S.ex||(S.ex=[])).push({x:f.x,t:0,k:22})}}
  if(frz(f)){if((f.ch===GI||isDio(f))&&!f.done&&(f.s==='power'||f.s==='torn'||f.s==='acerto'))(f.lost||(f.lost=[])).push({x:f.x,y:G-30});f.pt=Math.max(0,(f.pt||0)-dt);f.pz=Math.max(0,(f.pz||0)-dt);f.tw=Math.max(0,(f.tw||0)-dt);f.st=Math.max(0,(f.st||0)-dt);f.zz=Math.max(0,(f.zz||0)-dt);if(f.sl>0){f.sl=Math.max(0,f.sl-dt);if(f.sl<=0)(S.ex||(S.ex=[])).push({x:f.x,t:0,k:17})}if(f.fin>0){f.fin=Math.max(0,f.fin-dt);if(f.fin<=0)f.fk=0}f.g=false;f.s='idle';f.t=0;f.done=false;f.dir=o.x>f.x?1:-1;return}
@@ -305,12 +323,15 @@ function step(f,o,i,dt,S){
   else if(i.pw&&f.ch===PC&&f.cm&&!f.mih&&f.en>=10&&!(f.y>0)&&o.hp>0){f.cmv=f.en<CMP_COST?1:0;f.en-=f.cmv?10:CMP_COST;f.s='cmpunch';f.t=0;f.done=false;f.up=0;f.cb=0;f.cmh=0;f.cmp=0}
   else if(i.pw&&f.ch===PC&&!f.cm&&(f.pg||0)>=100&&f.en>=PD_COST&&!(f.y>0)&&o.hp>0&&!(o.ns>0)){f.en-=PD_COST;f.pg=0;f.s='disc';f.t=0;f.done=false;f.up=0;f.cb=0}
   else if(i.pw&&f.ch===PC&&!f.cm&&((f.pg||0)<100||o.ns>0)&&f.en>=PS_COST&&!(f.y>0)){f.en-=PS_COST;f.s='pshoot';f.t=0;f.done=false;f.up=0;f.cb=0;f.pbn=0}
+  else if(i.sp3&&f.ch===3&&!(f.y>0)&&o.hp>0&&f.en>=RP_COST&&!(f.rpc>0)&&!rpAlive(S,f.i)){f.en-=RP_COST;f.arm=0;f.s='dfarm';f.t=0;f.done=true;f.rpc=RP_CDW;rpSpawn(S,f)}
+  else if(i.sp2&&f.ch===3&&!(f.y>0)&&o.hp>0&&f.en>=DB2_COST){f.en-=DB2_COST;f.arm=0;f.s='dbarr';f.t=0;f.done=true;f.dbn=0;f.dbc=0}
+  else if(i.sp&&f.ch===3){if(!(f.y>0)){const n=f.ammo??RV_N;if(f.arm){f.arm=0;f.s='dgholst';f.t=0;f.done=true}else if(n>0){f.ammo=n;f.arm=1;f.s='dgdraw';f.t=0;f.done=true}}}
+  else if(i.hv&&f.ch===3&&f.arm){if(f.ammo>0){f.s='drev';f.t=0;f.done=true;f.rvn=0;f.rvx=0}}
+  else if(i.pw&&f.ch===3){if(f.en>=DS_COST&&!(f.y>0)&&o.hp>0){f.en-=DS_COST;f.arm=0;f.s='dsauro';f.t=0;f.done=true;f.dsh=0}}
   else if(i.pw&&f.ch!==PC&&f.en>=c&&!(f.ch===1&&f.orb>0)&&!((f.ch===GI||isDio(f))&&(f.balls<1||o.pz>0||o.tw>0||o.pt>0))){f.en-=c;if(f.ch===GI||isDio(f))f.balls--;f.s=f.ch===IP?'dempsey':f.ch===JT&&f.rgo>0&&o.hp>0?'jbeat':f.ch===GN||f.ch===KR||f.ch===DIU||f.ch===JT?'gbar':'power';f.t=0;f.done=false;f.up=0;f.cb=0;f.pn=0;f.gn=0;f.jbm=0;f.jbn=0;f.jbf=0}
   else if(i.sp&&f.ch===0&&!f.v&&f.tr<=0&&f.en>=CH[0].sp){f.en-=CH[0].sp;f.tr=1;f.s='ssj3';f.t=0;f.done=false}
   else if(i.sp&&f.ch===1&&f.en>=CH[1].sp){f.en-=CH[1].sp;f.s='throw';f.t=0;f.done=false}
   else if(i.sp2&&f.ch===1&&f.en>=CH[1].sp2){f.en-=CH[1].sp2;f.s='rasen';f.t=0;f.done=false}
-  else if(i.sp&&f.ch===3&&!f.din&&f.en>=CH[3].sp){f.en-=CH[3].sp;f.din=1;f.hp=Math.min(f.mhp,f.hp+f.mhp*DIN_HEAL);f.s='ssj3';f.t=0;f.done=false;const mn=S.mn||(S.mn=[]);for(const k of[-1,1])mn.push({x:f.x-f.dir*(k<0?50:90),dir:f.dir,ow:f.i,t:MN_T,cd:.6,bt:0,mv:0,sd:k<0?34:48})}
-  else if(i.sp2&&f.ch===3&&f.en>=CH[3].sp2){f.en-=CH[3].sp2;f.s='tail';f.t=0;f.done=false}
   else if(i.sp2&&f.ch===2&&f.g5&&f.en>=RAIO_COST){f.en-=RAIO_COST;f.s='raio';f.t=0;f.done=false}
   else if(i.sp2&&f.ch===GI&&f.balls>0&&f.en>=CH[5].sp2){f.en-=CH[5].sp2;f.balls--;f.s='acerto';f.t=0;f.done=false}
   else if(i.sp&&f.ch===GI&&f.balls>0&&f.en>=CH[5].sp&&!(o.tw>0)){f.en-=CH[5].sp;f.balls--;f.s='torn';f.t=0;f.done=false}
@@ -338,11 +359,26 @@ function step(f,o,i,dt,S){
   else if(i.sp4&&f.ch===IP&&f.s==='idle'&&!(f.y>0)&&!(o.bd>0)&&o.hp>0&&f.en>=LB_COST){f.en-=LB_COST;f.s='ifig';f.t=0;f.done=false;f.up=0}
   else if(i.sp3&&f.ch===IP&&!(f.y>0)&&!(o.bd>0)&&f.en>=IB_COST){f.en-=IB_COST;f.s='ibpunch';f.t=0;f.done=false}
   else if(i.sp3&&f.ch===10&&f.en>=SP3C){f.en-=SP3C;f.s='rball';f.t=0;f.done=false}
-  else if(i.hv){f.s='heavy';f.t=0;f.done=false;f.lh=!f.lh}
-  else if(i.jb){f.s='jab';f.t=0;f.done=false;f.lh=!f.lh}}
+  else if(i.hv){f.t=0;f.done=false;f.lh=!f.lh;if(f.ch===3){f.s='jab';f.cmb=f.ph-(f.cmt||0)>1.1?1:(f.cmb||0)%4+1;f.cmt=f.ph}else{f.s='heavy';f.cmb=0}}}
  if(f.ch===IP&&(f.s==='dempsey'||f.s==='gazela'||f.s==='ibpunch'||f.s==='ifig'))ippu(f,o,dt,S);
+ if(f.s==='dfarm'){f.g=false;f.mv=0;if(f.t>=.85&&f.t<1.05)f.x=Math.max(28,Math.min(W-28,f.x+f.dir*140*dt))}
+ if(f.s==='dsauro'){f.g=false;if(f.t<DS_HIT&&Math.abs(o.x-f.x)>55&&(o.x-f.x)*f.dir>0)f.x+=f.dir*260*dt;
+  if(!f.dsh&&f.t>=DS_HIT){f.dsh=1;const d=(o.x-f.x)*f.dir,hp0=o.hp;if(d>-12&&d<DS_R&&o.y<AIR&&hitOk(o,f)){hurt(o,DS_DMG*mulOf(f),f);if(o.hp<hp0){o.dbl=DS_BLD;if(!(o.dn>0)){f.db=Math.min(100,(f.db||0)+50);if(f.db>=100&&o.hp>0){f.db=0;o.dn=DS_T;o.s='idle';o.t=0;o.done=false;o.g=false;o.orb=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:12})}}}}}}
+ if(f.s==='drev'){f.g=false;if(!f.rvn&&f.t>=RV_T0){f.rvn=1;f.ammo--;f.dir=o.x>f.x?1:-1;f.rvx=f.dir>0?W:0;
+   if(o.y<AIR&&o.hp>0&&hitOk(o,f)){const hp0=o.hp,blk=o.g&&(f.x-o.x)*o.dir>0;hurt(o,RV_DMG*mulOf(f),f,1);
+    if(o.hp<hp0){f.rvx=o.x;if(!blk){(o.rvb||(o.rvb=[])).push(RV_BLD);o.bhn=Math.min(RV_N,(o.bh>0?o.bhn:0)+1);o.bh=RV_HOLE;o.bhf=.22;o.bhd=f.dir}}}}}
+ if(f.arm&&!(f.ammo>0)&&(f.s==='idle'||f.s==='drev'&&f.t>=.24)){f.arm=0;f.s='dgholst';f.t=0;f.done=true}/* acabaram os tiros: guarda */
+ if(f.s==='dbarr'){f.g=false;const cl=v=>Math.max(28,Math.min(W-28,v));
+  if(!f.dbc){const d=(o.x-f.x)*f.dir;if(d>-12&&d<70&&o.y<AIR&&hitOk(o,f)){f.dbc=1;f.t=DB2_DASH}else if(f.t<DB2_DASH)f.x=cl(f.x+f.dir*600*dt);else{f.s='idle';f.t=0}}
+  if(f.dbc){while(f.dbn<DB2_N&&f.t>=DB2_DASH+f.dbn*DB2_GAP){f.dbn++;hurt(o,DB2_DMG*mulOf(f),f)}
+   if(f.dbn<DB2_N){if(o.s==='hit'){o.t=0;o.kv=0;o.x=cl(f.x+f.dir*52)}}
+   /* final: agarra pelo torso, levanta e rasga com a outra garra, jogando longe */
+   else if(f.dbn===DB2_N&&f.t>=DB2_GRAB){const u=Math.min(1,(f.t-DB2_GRAB)/.2),ox=cl(f.x+f.dir*36);f.x=ox-f.dir*36;
+    o.x=cl(f.x+f.dir*(52-16*u));o.y=16*u;o.vy=0;o.kv=0;o.s='hit';o.t=0;o.done=false;o.g=false;o.orb=0;
+    if(f.t>=DB2_THROW){f.dbn++;hurt(o,DB2_FIN*mulOf(f),f);o.s='hit';o.t=0;o.done=false;o.g=false;o.kv=f.dir*1800;o.vy=430}}}}
  if(f.s==='grab'){if(f.t<GR_DASH)f.x+=f.dir*GR_SPD*dt;if(!f.done&&Math.abs(o.x-f.x)<GR_R&&(o.x-f.x)*f.dir>-20&&o.y<AIR&&!(o.bd>0)&&!(o.gr>0)&&!(o.s==='dodge'&&o.t<.25||o.s==='nika'||o.s==='fuse'||o.inv>0||o.hp<=0)){f.done=true;o.gr=1;o.pt=o.pz=o.tw=0;o.s='idle';o.t=0;o.g=false;o.orb=0;o.done=false;o.y=0;o.vy=0;o.kv=0;f.s='drag';f.t=0;f.done=false;f.gc=0;(S.ex||(S.ex=[])).push({x:o.x,t:0,k:5})}}
  if(f.s==='dodge'&&!f.tpd&&f.t>=TP){f.tpd=1;f.x+=f.cv?f.cv*XD:(f.dx||-f.dir)*230*(lvOn(f)?LV_DASH:1)*XD}
+ if(f.x2&&(f.s!=='jab'||f.t>=D.jab*.62)){if(f.s==='jab'){o.cs=.42;o.csd=o.csd?0:1}f.x2=0}/* corte do braço esquerdo */
  if(A[f.s]!==undefined&&!f.done&&f.t>=A[f.s]){f.done=true;strike(f,o,S)}
  if(gb(f)&&f.g&&f.lost&&f.lost.length){for(const b of f.lost)S.pr.push({x:b.x,y:b.y,dir:f.dir,ow:f.i,k:9,life:3});f.lost=[]}
  f.x=Math.max(28,Math.min(W-28,f.x))}
@@ -381,7 +417,7 @@ function aiI(f,o,dt){
  if(['jab','heavy','power','fstrike','dempsey','gazela'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.4)f.gt=.45}}else f.seen=0;
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
  else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}else if(f.plan==='bd'){i.sp3=1;f.plan='in'}else if(f.plan==='lb'){i.sp4=1;f.plan='in'}
  return i}
 function aiF(f,o,dt){
@@ -393,7 +429,7 @@ function aiF(f,o,dt){
  if(['jab','heavy','power','fstrike'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.4)f.gt=.45}}else f.seen=0;
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
  else if(f.plan==='sp'){i.sp=1;f.plan='in'}else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}else if(f.plan==='r'){i.sp3=1;f.plan='in'}
  return i}
 function aiG(f,o,dt){
@@ -406,7 +442,7 @@ function aiG(f,o,dt){
  if(!hold&&['jab','heavy','power','fstrike'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.4)f.gt=.45}}else f.seen=0;
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'){if(d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}else i[tw]=1}
+ else if(f.plan==='atk'){if(d<80){i.hv=1;f.ct=.5}else i[tw]=1}
  else if(f.plan==='sp'){i.sp=1;f.plan='in'}else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}else if(f.plan==='bd'){i.sp3=1;f.plan='in'}
  return i}
 function aiB(f,o,dt){
@@ -419,7 +455,7 @@ function aiB(f,o,dt){
  if(['jab','heavy','power'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.4)f.gt=.45}}else f.seen=0;
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
  else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}
  return i}
 function aiN(f,o,dt){
@@ -435,10 +471,10 @@ function aiN(f,o,dt){
  if(f.s==='gbar'){if(d>GB_R-25)i[tw]=1;return i}
  if(f.s==='idle'&&f.ger&&f.en>=GXR_COST&&!(o.rz>0)&&['jab','heavy','power','gbar','torn','acerto'].includes(o.s)&&d<130&&Math.random()<.04){i.sp4=1;return i}
  if(f.s==='gsoul'||f.s==='gscor'||f.s==='gheal'||f.s==='gret')return i;
- if(o.sl>0){if(d>60)i[tw]=1;else i[Math.random()<.4?'hv':'jb']=1;return i}
+ if(o.sl>0){if(d>60)i[tw]=1;else i.hv=1;return i}
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
  else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}else if(f.plan==='s'){i.sp=1;f.plan='in'}else if(f.plan==='h'){i.sp3=1;f.plan='in'}
  return i}
 function aiK(f,o,dt){
@@ -452,15 +488,17 @@ function aiK(f,o,dt){
  if(f.plan==='b'){f.plan='in';i.sp=1;return i}
  if(['jab','heavy','power','gbar'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.4)f.gt=.45}}else f.seen=0;
  if(f.s==='gbar'){if(d>GB_R-25)i[tw]=1;return i}
- if(o.sl>0){if(d>60)i[tw]=1;else i[Math.random()<.4?'hv':'jb']=1;return i}
+ if(o.sl>0){if(d>60)i[tw]=1;else i.hv=1;return i}
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
  if(f.plan==='in')i[tw]=d>70;else if(f.plan==='out')i[aw]=1;else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
  else if(f.plan==='pw'){i.pw=1;f.plan='in'}else if(f.plan==='q'){i.sp2=1;f.plan='in'}
  return i}
 function ai(f,o,dt){
+ if(f.rpn&&f.s==='idle'&&Math.random()<.08)return{hv:1};/* bate nos raptors que estão perto */
  if(f.dsc&&f.ns<=.001&&f.s==='idle'){const g=f.dsc.rx-f.x;if(Math.abs(g)>20)return g>0?{r:1}:{l:1}}
  if(f.ch===PC&&(f.pg||0)>=100&&f.en>=PD_COST&&f.s==='idle'&&!(f.y>0)&&o.hp>0&&!(o.ns>0)&&Math.abs(o.x-f.x)<DISC_R-10&&Math.random()<.15)return{pw:1};
+ if(f.ch===3&&f.s==='idle'&&!(f.dn>0)&&o.hp>0){if(!(f.rpc>0)&&f.en>=RP_COST&&!(f.y>0)&&Math.random()<.012)return{sp3:1};const far=Math.abs(o.x-f.x)>110;if(f.arm&&far&&Math.random()<.06)return{hv:1};if(!f.arm&&(f.ammo??RV_N)>0&&far&&!(f.y>0)&&Math.random()<.02)return{sp:1}}
  if(f.ch===PC&&(f.pg||0)<100&&f.en>=PS_COST&&f.s==='idle'&&!(f.y>0)&&o.hp>0&&Math.abs(o.x-f.x)>110&&Math.random()<.04)return{pw:1};
  if(f.ch===PC&&f.mih&&f.s==='idle'&&f.en>=MU_COST&&o.hp>0&&Math.abs(o.x-f.x)<260&&Math.random()<.05)return{sp3:1};
  if(f.ch===PC&&f.mih&&f.s==='idle'&&f.en>=SH_COST&&o.hp>0&&Math.abs(o.x-f.x)<260&&Math.random()<.02)return{sp4:1};
@@ -484,16 +522,16 @@ function ai(f,o,dt){
  f.ct=(f.ct||0)-dt;
  if(f.ct<=0){f.ct=.25+Math.random()*.4;const r=Math.random();
   f.plan=d>85?(r<.75?'in':'pw'):d<50?(r<.4?'out':'atk'):(r<.6?'atk':r<.8?'g':'in');
-  if(d>70&&Math.random()<.08)f.plan='j';if(f.en>=c&&f.orb<=0&&(f.ch===1||d>60&&(f.ch!==2||d<230))&&Math.random()<.35)f.plan='pw';if(f.ch===0&&!f.v&&f.tr<=0&&f.en>=CH[0].sp&&d<160&&Math.random()<.5)f.plan='sp';if(f.ch===1&&f.en>=CH[1].sp&&f.orb<=0&&d>60&&Math.random()<.5)f.plan='sp';if(f.ch===1&&f.en>=CH[1].sp2&&f.orb<=0&&d>50&&Math.random()<.4)f.plan='q';if(f.ch===2&&f.g5&&f.en>=RAIO_COST&&Math.random()<.4)f.plan='q';if(f.ch===JT&&f.s==='idle'&&f.en>=IG_COST&&!(o.st>0)&&Math.random()<.25)f.plan='q';if(f.ch===3&&!f.din&&f.en>=CH[3].sp&&Math.random()<.8)f.plan='sp';if(f.ch===3&&f.en>=CH[3].sp2&&d<TAILR-15&&Math.random()<.6)f.plan='q'}
+  if(d>70&&Math.random()<.08)f.plan='j';if(f.en>=c&&f.orb<=0&&(f.ch===1||d>60&&(f.ch!==2||d<230))&&Math.random()<.35)f.plan='pw';if(f.ch===0&&!f.v&&f.tr<=0&&f.en>=CH[0].sp&&d<160&&Math.random()<.5)f.plan='sp';if(f.ch===1&&f.en>=CH[1].sp&&f.orb<=0&&d>60&&Math.random()<.5)f.plan='sp';if(f.ch===1&&f.en>=CH[1].sp2&&f.orb<=0&&d>50&&Math.random()<.4)f.plan='q';if(f.ch===2&&f.g5&&f.en>=RAIO_COST&&Math.random()<.4)f.plan='q';if(f.ch===JT&&f.s==='idle'&&f.en>=IG_COST&&!(o.st>0)&&Math.random()<.25)f.plan='q';}
  if(['jab','heavy','power'].includes(o.s)){if(!f.seen){f.seen=1;if(d<100&&Math.random()<.45)f.gt=.45}}else f.seen=0;
  if(f.gt>0){f.gt-=dt;i.g=1;return i}
- if(f.ch===1&&f.orb>0){if(d<74)i.jb=1;else i[tw]=1;return i}
+ if(f.ch===1&&f.orb>0){if(d<74)i.hv=1;else i[tw]=1;return i}
  if(f.plan==='in')i[tw]=d>70;
  else if(f.plan==='j'){i.ju=1;i[tw]=1;f.plan='in'}
  else if(f.plan==='out')i[aw]=1;
  else if(f.plan==='g')i.g=1;
- else if(f.plan==='atk'&&d<80){i[Math.random()<.5?'jb':'hv']=1;f.ct=.5}
- else if(f.plan==='sp'){if(f.en>=CH[f.ch].sp)i.sp=1;f.plan='in'}
+ else if(f.plan==='atk'&&d<80){i.hv=1;f.ct=.5}
+ else if(f.plan==='sp'){if(f.en>=(CH[f.ch]||CH[13]).sp)i.sp=1;f.plan='in'}
  else if(f.plan==='pw'){if(f.en>=c&&f.orb<=0&&(f.ch!==2||d<235))i.pw=1;f.plan='in'}
  else if(f.plan==='q'){if(f.en>=sp2c(f)&&f.ch!==DIU)i.sp2=1;f.plan='in'}
  return i}
@@ -599,6 +637,36 @@ const MI_TH=.2,MI_HEAL=.5,MI_HIT_HP=.1,MI_P=[1.2,2.1,3,4,5.7,7,8.7,10.5],MI_T=11
    BH_P = [fim do nascimento do buraco negro, fim do mundo sendo engolido, fim da viagem (volta ao spawnpoint)] */
 const BH_P=[2,6,10],BH_T=11.8,SPX=[182,490],SPD=[1,-1];
 const lvOn=f=>f.ch===PC&&f.lv>0;
+/* 4ª habilidade do Diego: aparecem 2 fazendeiros civis, ele arranha os dois e eles viram velociraptors aliados (RP_HP de vida; só somem quando o inimigo os mata) */
+function rpSpawn(S,f){let s=f.dir;if(f.x+s*100>W-30||f.x+s*100<30)s=-s;f.dir=s;const L=S.rp||(S.rp=[]);
+ for(let k=0;k<2;k++)L.push({ow:f.i,k,x:f.x+s*(58+k*42),dir:-s,age:0,r:0,cut:0,cutd:0,tr:0,t:0,mv:0,bt:0,cd:0,sd:38+k*18,hp:RP_HP,mhp:RP_HP,hc:0,fl:0})}
+const rpAlive=(S,i)=>(S.rp||[]).some(m=>m.ow===i);
+/* golpe do lutador `by` nos raptors do outro: raio r em volta de x; com dir, só o que estiver na frente */
+function rpArea(S,by,x,r,d,dir){for(const m of S.rp||[])if(m.r&&m.ow!==by&&Math.abs(m.x-x)<r&&!(dir&&(m.x-x)*dir<-12))rpHurt(S,m,d)}
+function rpHurt(S,m,d){if(m.hp<=0||!(d>0))return;m.hp=Math.max(0,m.hp-d);m.fl=.15;(S.ex||(S.ex=[])).push({x:m.x,t:0,k:5})}
+function rpTick(S,dt){
+ for(const f of S.f)f.rpn=0;
+ /* barragens e golpes especiais: estado:[alcance, dano, intervalo, começa em, só de frente] */
+ const B={gbar:[110,5,.2,.3],cgbar:[110,5,.2,.15],dbarr:[75,DB2_DMG,DB2_GAP,DB2_DASH],dempsey:[90,6,.2,.15],gazela:[90,12,.6,.15],ibpunch:[90,12,.6,.3],ibeat:[90,5,.2,0],ifig:[90,5,.2,.15],bdpunch:[90,12,.6,.2],beatdown:[90,5,.2,0],jbeat:[100,6,.25,JB_ST],sfinger:[SF_R,20,2,SF_HIT],sfseq:[SF_R,8,.3,SQ_ST],skull:[64,20,2,.15],iggy:[110,15,2,IG_S],cmpunch:[CMP_REACH+20,16,1.2,CMP_HIT],cmimp:[EM_REACH,20,3,EM_HIT],mhsk:[100,8,.25,.3],mhult:[120,8,.25,.3],mhspin:[100,25,2,MS_HIT],dsauro:[DS_R,DS_DMG,1,DS_HIT],drag:[70,DRAG_DMG,DRAG_TICK,0],grab:[GR_R,8,1,0],drev:[W,RV_DMG,1,RV_T0,1]};
+ for(const m of S.rp||[]){if(m.hc>0)m.hc-=dt;if(m.fl>0)m.fl-=dt;const e=S.f[1-m.ow],a=e&&e.hp>0&&B[e.s];
+  if(m.r&&a&&m.hc<=0&&e.t>=a[3]&&Math.abs(m.x-e.x)<a[0]&&!(a[4]&&(m.x-e.x)*e.dir<0)){m.hc=a[2];rpHurt(S,m,a[1]*mulOf(e))}}
+ S.rp=(S.rp||[]).filter(m=>{const g=S.f[m.ow],t=S.f[1-m.ow];if(!g||g.hp<=0||m.hp<=0)return false;m.age+=dt;
+ if(!m.r){if(!m.cutd&&m.age>=RP_CUT[m.k]){m.cutd=1;m.cut=.3}if(m.cut>0)m.cut-=dt;if(m.age>=RP_TF[m.k]){m.r=1;m.tr=.5;m.cd=.7}return true}
+ if(m.tr>0)m.tr-=dt;m.mv=0;if(Math.abs(t.x-m.x)<60)t.rpn=1;if(m.bt>0)m.bt-=dt;if(m.cd>0)m.cd-=dt;if(t.hp<=0||m.tr>.25)return true;
+ const dx=t.x-m.x;m.dir=dx>=0?1:-1;
+ if(Math.abs(dx)>m.sd){m.x+=m.dir*RP_SPD*dt;m.mv=1}
+ else if(m.cd<=0&&!(t.y>=AIR)){m.cd=RP_HIT;m.bt=.3;hurt(t,RP_DMG,{x:m.x,dir:m.dir,en:0,tr:0},0,1);(S.ex||(S.ex=[])).push({x:t.x,t:0,k:5})}
+ m.x=Math.max(28,Math.min(W-28,m.x));return true})}
+/* munição pelo mapa: quando o Diego fica sem balas, depois de AM_EVERY s cai uma caixa (só uma por vez); ao pegar andando por cima ele recebe as RV_N balas de uma vez; sem balas de novo, a próxima caixa cai */
+function ammoTick(S,dt){
+ for(const f of S.f)if(f.amg>0)f.amg=Math.max(0,f.amg-dt);
+ const dg=S.f.filter(f=>f.ch===3);if(!dg.length){S.amt=0;return}
+ const L=S.am||(S.am=[]);for(const q of L)q.t+=dt;
+ if(!L.length&&dg.some(f=>f.hp>0&&!(f.ammo>0)&&f.ammo!==undefined)){S.amt=(S.amt||0)+dt;
+  if(S.amt>=AM_EVERY){S.amt=0;L.push({x:Math.round(70+Math.random()*(W-140)),t:0})}}else S.amt=0;
+ for(const f of dg){if(!(f.hp>0)||f.dn>0||(f.y||0)>45||(f.ammo??RV_N)>=RV_N)continue;
+  const k=L.findIndex(q=>q.t>=.4&&Math.abs(q.x-f.x)<=AM_R);
+  if(k>=0){L.splice(k,1);f.ammo=RV_N;f.amg=1.2}}}
 function tick(S,a,b,dt){
  if(S.ic){S.ic.t+=dt;if(S.ic.t>=IC_T)S.ic=null;return}
  if(S.bt){S.bt.t+=dt;if(S.bt.t>=BTD_FREEZE)S.bt=null;return}
@@ -631,7 +699,7 @@ function tick(S,a,b,dt){
   if(T>=TS_EYE&&!d.fz){d.fz=1;const o=S.f[1-d.i];if(o&&o.hp>0){o.st=TS_STUN;o.tsm=1;o.s='idle';o.t=0;o.done=false;o.g=false;o.orb=0}}
   if(T>=TS_T){if(f){f.y=0;f.tsa=0;f.sdal=.001;f.swt=.3}S.ts=null}return}
  if(S.cs){S.cs.t+=dt;if(S.cs.t>=CS_T){const f=S.f[S.cs.i];f.br=1;f.hf=.8;f.hc=BR_HITS;S.cs=null;S.csd=1}return}
- if(!S.over){S.mt=(S.mt||0)+dt;snapSave(S);const ks=S.kks||(S.kks=[0,0]),gs=S.gks||(S.gks=[0,0]),cs=S.cks||(S.cks=[0,0]);if(S.mt>=KC_AT){const i=S.f.findIndex(f=>f.ch===KR&&f.hp>0&&!(f.rq>0)&&!ks[f.i]);if(i>=0){ks[i]=1;S.kc={t:0,i}}}
+ if(!S.over){S.mt=(S.mt||0)+dt;snapSave(S);ammoTick(S,dt);rpTick(S,dt);const ks=S.kks||(S.kks=[0,0]),gs=S.gks||(S.gks=[0,0]),cs=S.cks||(S.cks=[0,0]);if(S.mt>=KC_AT){const i=S.f.findIndex(f=>f.ch===KR&&f.hp>0&&!(f.rq>0)&&!ks[f.i]);if(i>=0){ks[i]=1;S.kc={t:0,i}}}
   if(S.mt>=GX_AT){const i=S.f.findIndex(f=>f.ch===GN&&f.hp>0&&!f.ger&&!gs[f.i]);if(i>=0){gs[i]=1;S.gx={t:0,i}}}
   if(S.mt>=CS_AT){const i=S.f.findIndex(f=>hs(f,7)&&!f.br&&f.hp>0&&!cs[f.i]);if(i>=0){cs[i]=1;S.cs={t:0,i}}}}
  let p=S.f[0],e=S.f[1];const dyf=S.f.find(f=>f.dy>0);
@@ -646,8 +714,8 @@ function tick(S,a,b,dt){
  if(S.bn){S.fz=S.fz||[null,null];S.fu1=S.fu1||[0,0];
   for(const i of[0,1]){const z=S.fz[i],f0=S.f[i];
    if(z){if((z.t-=dt)<=0&&f0.s!=='fuse')unfuse(S,i)}
-   else if((i?b:a).fu&&!S.fu1[i]&&canF(f0,S.bn[i])&&f0.s==='idle'&&!frz(f0)&&f0.en>=FU_COST&&S.bn[i].hp>0)fuse(S,i)}
-  const sc=S.sc||(S.sc=[0,0]);for(const i of[0,1]){sc[i]=Math.max(0,sc[i]-dt);const f=S.f[i],bn=S.bn[i];bn.en=Math.min(100,bn.en+BEN_EN*dt);if(bn.dn>0)bn.dn=Math.max(0,bn.dn-dt);if((i?b:a).tg&&sc[i]<=0&&f.s==='idle'&&!frz(f)&&bn.hp>0){swap(S,i);sc[i]=SWAPCD}}p=S.f[0];e=S.f[1]}
+   else if((i?b:a).fu&&!(f0.dn>0)&&!S.fu1[i]&&canF(f0,S.bn[i])&&f0.s==='idle'&&!frz(f0)&&f0.en>=FU_COST&&S.bn[i].hp>0)fuse(S,i)}
+  const sc=S.sc||(S.sc=[0,0]);for(const i of[0,1]){sc[i]=Math.max(0,sc[i]-dt);const f=S.f[i],bn=S.bn[i];bn.en=Math.min(100,bn.en+BEN_EN*dt);if(bn.dn>0)bn.dn=Math.max(0,bn.dn-dt);if((i?b:a).tg&&!(f.dn>0)&&!(f.mon>0)&&sc[i]<=0&&f.s==='idle'&&!frz(f)&&bn.hp>0){swap(S,i);sc[i]=SWAPCD}}p=S.f[0];e=S.f[1]}
  if(S.cw&&(S.cw.t+=dt)>1.4)S.cw=null;
  if(S.rb&&(S.rb.t+=dt)>DC_RB)S.rb=null;
  if(S.bw&&(S.bw.t+=dt)>1.6)S.bw=null;
@@ -710,16 +778,22 @@ function tick(S,a,b,dt){
    const nx=kn.filter(k=>k.ow===f.i).sort((a,b)=>Math.abs(a.x-f.x)-Math.abs(b.x-f.x))[0];f.kx=nx?nx.x:null}
   for(const k of kn)k.t+=dt}
  sktTick(S,a,b,dt);
+ for(const f of S.f)if(f.dbl>0){const q=Math.min(dt,f.dbl);f.dbl-=q;if(f.hp>0)f.hp=Math.max(0,f.hp-5*q)}/* arranhão do Diego: 5 de dano por segundo */
+ for(const f of S.f)if(f.rvb&&f.rvb.length){let d=0;f.rvb=f.rvb.map(r=>{const u=Math.min(dt,r);d+=RV_BLP*u;return r-u}).filter(r=>r>1e-6);if(f.hp>0)f.hp=Math.max(0,f.hp-d)}/* sangramento do revólver: cada tiro soma uma carga de 1s com 5 de dano (acumula) */
  for(const f of S.f)if(f.bld){f.bld.t-=dt;if(f.bld.t<=0)f.bld=null;else if(f.hp>0)f.hp=Math.max(0,f.hp-KN_BLD*f.bld.n*dt)}
+ for(const f of S.f){if(f.bh>0)f.bh-=dt;if(f.bhf>0)f.bhf-=dt}/* furos de bala */
  for(const f of S.f)if(f.pbd>0)f.pbd-=dt;else if(f.pbl>0){const u=Math.min(dt,f.pbl);f.pbl-=u;if(f.hp>0)f.hp=Math.max(0,f.hp-PS_BLD*u)}
  for(const f of S.f)if(f.psn&&f.psn.length){f.psn=f.psn.map(v=>v-dt).filter(v=>v>0);if(f.hp>0)f.hp=Math.max(0,f.hp-GXS_POIS*dt*f.psn.length)}
- S.ex=(S.ex||[]).filter(e=>(e.t+=dt)<(e.k===16?.8:e.k===8?1.2:e.k===11?.9:e.k===28||e.k===27?.9:e.k===12?.7:e.k===15||e.k===21||e.k===17||e.k===26?.7:e.k===22?.8:e.k===40?.7:e.k===42?2.8:e.k===45?.4:.4));
+ S.ex=(S.ex||[]).filter(e=>(e.t+=dt)<(e.k===16?.8:e.k===8?1.2:e.k===11?.9:e.k===28||e.k===27?.9:e.k===12?.7:e.k===50?1:e.k===15||e.k===21||e.k===17||e.k===26?.7:e.k===22?.8:e.k===40?.7:e.k===42?2.8:e.k===45?.4:.4));
  if(!S.cl){const qa=S.pr.find(q=>!q.k&&q.ow===0),qb=S.pr.find(q=>!q.k&&q.ow===1);
   if(qa&&qb&&qa.dir!==qb.dir&&Math.abs(qb.x-qa.x)<CL_R&&clOk(S.f[0])&&clOk(S.f[1])&&['idle','power'].includes(S.f[0].s)&&['idle','power'].includes(S.f[1].s)){
    S.pr=S.pr.filter(q=>q!==qa&&q!==qb);clash(S,(qa.x+qb.x)/2,[qa.m||1,qb.m||1])}}
  S.pr=S.pr.filter(q=>{
   const t=S.f[1-q.ow],air=t.y>=AIR;
   if(S.f[q.ow].gr>0||S.f[q.ow].bd>0)return true;
+  {const d={1:SHU,2:RASEN,3:RAIO_DMG,4:15,5:20,6:RB_NORMAL,8:ACE_DMG,13:BEAM,16:15,23:KQ_CAR_DMG,25:GXS_DMG,29:KN_DMG*(q.n||1),30:PS_DMG,31:10,32:MK_DMG}[q.k===undefined?13:q.k];
+   const x=q.k===32?(q.t+dt>=q.fl&&!q.nd?q.tx:null):q.x,low=!((q.k===3||q.k===8)&&q.y<G-150);
+   if(d&&x!=null&&low)for(const m of S.rp||[])if(m.r&&m.ow!==q.ow&&Math.abs(m.x-x)<30&&!(q.rh&&q.rh[m.ow+'-'+m.k])){(q.rh||(q.rh={}))[m.ow+'-'+m.k]=1;rpHurt(S,m,d*(q.m||1))}}
   if(q.k===1){q.x+=q.dir*200*dt;
    if((Math.abs(q.x-t.x)<28&&!air)||q.x<20||q.x>W-20){S.ex.push({x:q.x,t:0});if(Math.abs(q.x-t.x)<50&&!air)hurt(t,SHU*(q.m||1),S.f[q.ow],1,1);return false}
    return true}
@@ -803,6 +877,6 @@ function tick(S,a,b,dt){
  for(const f of S.f)if(f.hp<=0&&hs(f,2)&&!f.nk1){f.nk1=1;f.dy=NWAIT;f.s='hit';f.t=0;f.g=false}
  if(!S.f.some(f=>f.dy>0)){if(S.bn)for(const i of[0,1])if(S.f[i].hp<=0&&S.bn[i].hp>0)swap(S,i);
   if(S.f[0].hp<=0||S.f[1].hp<=0){S.over=1;S.win=S.f[1].hp<=0?0:1}}}
-const api={SKT_C,SKT_F,SKT_W,SH_COST,SH_IN,SH_B,SH_W,SH_P,SH_L,MU_COST,MU_D,MU_B,MU_A,MU_R,MU_H,MU_K,BH_P,BH_T,SPX,SPD,ACL_COST,LB_COST,LB_HIT,MK_COST,MK_N,MK_DMG,MK_RUN,MK_APP,MS_COST,MS_DMG,MS_HIT,MS_ORB,MS_HOLE_T,MS_ARM_T,msPos,RK_COST,HL_T,GK_R,GK_RIP,GK_UP,GK_THROW,GK_GAP,GK_FALL,GK_STUN,CG_COST,CG_FIN,CMP_COST,CMP_STUN,CMP_HIT,CM_TH,CM_AUD,CM_P,CM_T,MI_TH,MI_HEAL,MI_P,MI_T,LV_COST,EM_COST,EM_HIT,EM_OUT,PG_HITS,PG_NS,hasStand,JB_MV,JB_T,JB_ST,JB_FIN,JB_N,JB_GAP,RG_T,IG_COST,IG_DMG,IG_REL,IG_S,IG_E,IG_T,IG_STUN,SB_COST,SB_HIT,SB_FLY,VG_COST,VG_T,VG_KICK,VG_DMG,SF_COST,SF_DMG,SF_R,SF_HIT,SQ_COST,SQ_DMG,SQ_N,SQ_ST,SQ_GAP,IC_T,icInit,JA_TH,JA_EYE,JA_T,JA_STUN,SK_COST,SK_HEAL,SK_DMG,SK_R,SK_P1,SK_P2,SK_P3,SK_P4,SK_T,TP,TS_T,TS_SND,TS_EYE,TS_COST,TS_STUN,AWK_HEAL,AWK_TH,DV_T,DV_AT,DV_END,DIU,JT,PC,PS_COST,PD_COST,PS_N,PS_T0,PS_GAP,PS_PICK,BC_T,BC_MUL,STOP_COST,KN_MAX,KN_T,KN_DMG,KN_BLD,KN_BLD_T,PT_T,GXR_P2,GXR_P3,GXR_CT,GXR_COST,GXH_COST,GXS_COST,DC_RB,DC_T,GX_I,GX_T,KQ_BTD_COST,KC_T,CL_T,CL_MUL,CS_T,GN,KR,GS_T,GS_R,GS_N,GB_T,DB_T,RR_COST,RR_DMG,RR_P1,RR_P2,RR_P3,RR_P4,RR_T,GB_GAP,KQ_GAP,GB_R,DIO_F,DT_N,DT_BITES,BR,BD_T,FIN_T,BD_DMG,BD_GAP,BD_REL,bdTf,IB_T,IB_RATE,DRAG_BACK,DN_T,W,IP,STUN_T,FZ,PARAL_T,TORN_T,G,D,CH,mk,mkP,canF,SP3C,tick,ai,BAZR,RAIO_COST,sp2c,hasSp2,TAILR,FCH,FU_T,FU_COST,fuOf,chOf:cof,FI,PB,NEWF,pk,PS:['Zenkai','','Haki + Nika','Era Jurássica','Zenkai','Steel Ball','Ippu (<50% de vida)','Zenkai Lendário + LSSJ Berserk','Experiência de Ouru','Rainha do Assassinato']};
+const api={MG_T,RP_COST,RV_N,RV_T0,SKT_C,SKT_F,SKT_W,SH_COST,SH_IN,SH_B,SH_W,SH_P,SH_L,MU_COST,MU_D,MU_B,MU_A,MU_R,MU_H,MU_K,BH_P,BH_T,SPX,SPD,ACL_COST,LB_COST,LB_HIT,MK_COST,MK_N,MK_DMG,MK_RUN,MK_APP,MS_COST,MS_DMG,MS_HIT,MS_ORB,MS_HOLE_T,MS_ARM_T,msPos,RK_COST,HL_T,GK_R,GK_RIP,GK_UP,GK_THROW,GK_GAP,GK_FALL,GK_STUN,CG_COST,CG_FIN,CMP_COST,CMP_STUN,CMP_HIT,CM_TH,CM_AUD,CM_P,CM_T,MI_TH,MI_HEAL,MI_P,MI_T,LV_COST,EM_COST,EM_HIT,EM_OUT,PG_HITS,PG_NS,hasStand,JB_MV,JB_T,JB_ST,JB_FIN,JB_N,JB_GAP,RG_T,IG_COST,IG_DMG,IG_REL,IG_S,IG_E,IG_T,IG_STUN,SB_COST,SB_HIT,SB_FLY,VG_COST,VG_T,VG_KICK,VG_DMG,SF_COST,SF_DMG,SF_R,SF_HIT,SQ_COST,SQ_DMG,SQ_N,SQ_ST,SQ_GAP,IC_T,icInit,JA_TH,JA_EYE,JA_T,JA_STUN,SK_COST,SK_HEAL,SK_DMG,SK_R,SK_P1,SK_P2,SK_P3,SK_P4,SK_T,TP,TS_T,TS_SND,TS_EYE,TS_COST,TS_STUN,AWK_HEAL,AWK_TH,DV_T,DV_AT,DV_END,DIU,JT,PC,PS_COST,PD_COST,PS_N,PS_T0,PS_GAP,PS_PICK,BC_T,BC_MUL,STOP_COST,KN_MAX,KN_T,KN_DMG,KN_BLD,KN_BLD_T,PT_T,GXR_P2,GXR_P3,GXR_CT,GXR_COST,GXH_COST,GXS_COST,DC_RB,DC_T,GX_I,GX_T,KQ_BTD_COST,KC_T,CL_T,CL_MUL,CS_T,GN,KR,GS_T,GS_R,GS_N,GB_T,DB_T,RR_COST,RR_DMG,RR_P1,RR_P2,RR_P3,RR_P4,RR_T,GB_GAP,KQ_GAP,GB_R,DIO_F,DT_N,DT_BITES,BR,BD_T,FIN_T,BD_DMG,BD_GAP,BD_REL,bdTf,IB_T,IB_RATE,DRAG_BACK,DN_T,W,IP,STUN_T,FZ,PARAL_T,TORN_T,G,D,CH,mk,mkP,canF,SP3C,tick,ai,BAZR,RAIO_COST,sp2c,hasSp2,TAILR,FCH,FU_T,FU_COST,fuOf,chOf:cof,FI,PB,NEWF,pk,PS:['Zenkai','','Haki + Nika','Era Jurássica','Zenkai','Steel Ball','Ippu (<50% de vida)','Zenkai Lendário + LSSJ Berserk','Experiência de Ouru','Rainha do Assassinato']};
 if(typeof module!=='undefined')module.exports=api;else R.Game=api;
 })(this);

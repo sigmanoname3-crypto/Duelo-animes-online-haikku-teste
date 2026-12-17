@@ -38,8 +38,8 @@ wss.on('connection',ws=>{
   if(d.t==='find'){leave(ws,false);unq(ws);const q=d.t2?'2':'1',w=waits[q];ws.q=q;
    if(w&&w.readyState===1){waits[q]=null;pair(w,ws,!!d.t2)}else{waits[q]=ws;ws.send('{"t":"queued"}')}}
   else if(d.t==='cancel'){unq(ws);leave(ws,true)}
-  else if(d.t==='pick'&&m&&!m.S&&m.team){m.pick[i]=Number.isInteger(d.ch)&&d.ch>=0&&d.ch<=12?d.ch:0;m.rdy[i]=false;teamOpp(m)}
-  else if(d.t==='pick'&&m&&!m.S){m.pick[i]=m.t2?(Array.isArray(d.ch)?[...new Set(d.ch.filter(c=>Number.isInteger(c)&&c>=0&&c<=12))].slice(0,2):[]):(d.ch===1?1:d.ch===2?2:d.ch===3?3:d.ch===4?4:d.ch===5?5:d.ch===6?6:d.ch===7?7:d.ch===8?8:d.ch===9?9:d.ch===10?10:d.ch===11?11:d.ch===12?12:0);m.rdy[i]=false;tell(o,m,i)}
+  else if(d.t==='pick'&&m&&!m.S&&m.team){m.pick[i]=Number.isInteger(d.ch)&&d.ch>=0&&d.ch<=13?d.ch:0;m.rdy[i]=false;teamOpp(m)}
+  else if(d.t==='pick'&&m&&!m.S){m.pick[i]=m.t2?(Array.isArray(d.ch)?[...new Set(d.ch.filter(c=>Number.isInteger(c)&&c>=0&&c<=13))].slice(0,2):[]):(d.ch===1?1:d.ch===2?2:d.ch===3?3:d.ch===4?4:d.ch===5?5:d.ch===6?6:d.ch===7?7:d.ch===8?8:d.ch===9?9:d.ch===10?10:d.ch===11?11:d.ch===12?12:d.ch===13?13:0);m.rdy[i]=false;tell(o,m,i)}
   else if(d.t==='opts'&&m&&!m.S&&i===0){m.o={map:d.map>=0&&d.map<=3?d.map|0:0,mus:d.mus>=0&&d.mus<=3?d.mus|0:0};if(o&&o.readyState===1)o.send(JSON.stringify({t:'opts',map:m.o.map,mus:m.o.mus}))}
   else if(d.t==='unready'&&m&&!m.S){m.rdy[i]=false;if(m.team)teamOpp(m);else tell(o,m,i)}
   else if(d.t==='ready'&&m&&!m.S&&m.team){m.rdy[i]=true;teamOpp(m);if(m.rdy.every(Boolean))begin(m)}
